@@ -2,6 +2,7 @@
 
 Modes:
   python bot/bot.py test   -> posts one test message to the Telegram channel
+  python bot/bot.py site   -> like daily, but only updates the website (no Telegram posts)
   python bot/bot.py daily  -> reads the Awin product feed, finds the six best dupe deals,
                               writes docs/deals.json for the website and posts them to Telegram
 
@@ -76,6 +77,21 @@ def first(row, *keys):
     return ""
 
 
+# Only full bottles of perfume: skip deodorants, oils, minis, sets and so on.
+NOT_PERFUME = ("deodorant", "deo ", "body spray", "body mist", "hair mist", "roll-on", "roll on", "oil",
+               "attar", "sample", "tester", "travel", "mini", "gift set", "set ", "bundle", "lotion",
+               "shower", "candle", "bakhoor", "diffuser", "air freshener", "car ")
+IS_PERFUME = ("edp", "edt", "eau de parfum", "eau de toilette", "parfum", "perfume", "extrait")
+
+
+def is_full_bottle(name):
+    n = f" {name} "
+    if any(w in n for w in NOT_PERFUME) or not any(w in n for w in IS_PERFUME):
+        return False
+    ml = [int(x) for x in __import__("re").findall(r"(\d+)\s*ml", n)]
+    return not ml or max(ml) >= 50
+
+
 def find_deals(rows, dupes, history):
     """Match feed products to known dupes and work out each one's saving."""
     best = {}
@@ -83,8 +99,10 @@ def find_deals(rows, dupes, history):
         name = first(row, "product_name").lower()
         if not name or first(row, "in_stock") in ("0", "no", "false"):
             continue
+        if not is_full_bottle(name):
+            continue
         for d in dupes:
-            if not any(m in name for m in d["match"]):
+            if not any(m in name for m in d["match"]) or any(x in name for x in d.get("exclude", [])):
                 continue
             price = num(first(row, "search_price", "store_price", "display_price"))
             was = num(first(row, "product_price_old", "rrp_price", "base_price"))
@@ -109,6 +127,8 @@ def find_deals(rows, dupes, history):
                 "link": first(row, "aw_deep_link", "merchant_deep_link"),
                 "image": first(row, "merchant_image_url", "aw_image_url", "large_image"),
             }
+            deal["new"] = pid not in history
+            deal["dropped"] = bool(seen) and price < seen.get("last", price)
             history[pid] = {"high": max(usual, seen.get("high", 0)), "last": price, "seen": str(date.today())}
             key = d["name"]
             # keep the cheapest listing of each dupe
@@ -144,6 +164,8 @@ def post_deals(deals):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "daily"
+    if mode == "site":  # refresh the website only, post nothing
+        os.environ["POST_TO_TELEGRAM"] = "0"
     if mode == "test":
         telegram("sendMessage", {
             "chat_id": env("TELEGRAM_CHAT_ID"),
@@ -163,8 +185,10 @@ def main():
         return
     SITE_DEALS.write_text(json.dumps({"updated": str(date.today()), "sample": False, "deals": deals}, indent=1))
     (ROOT / "docs" / "dupes.json").write_text(json.dumps(dupes, indent=1))
-    if os.environ.get("POST_TO_TELEGRAM", "1") == "1":
-        post_deals(deals)
+    fresh = [d for d in deals if d["new"] or d["dropped"]]
+    print(f"New or cheaper than last time: {len(fresh)}")
+    if fresh and os.environ.get("POST_TO_TELEGRAM", "1") == "1":
+        post_deals(fresh)
 
 
 if __name__ == "__main__":

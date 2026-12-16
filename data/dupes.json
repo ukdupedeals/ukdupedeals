@@ -1,12 +1,114 @@
 [
-  {"match": ["club de nuit intense man"], "house": "Armaf", "name": "Club de Nuit Intense Man", "inspired_by": "Creed Aventus", "designer_price": 255},
-  {"match": ["khamrah"], "house": "Lattafa", "name": "Khamrah", "inspired_by": "Kilian Angels' Share", "designer_price": 245},
-  {"match": ["red temptation"], "house": "Zara", "name": "Red Temptation", "inspired_by": "Baccarat Rouge 540", "designer_price": 235},
-  {"match": ["asad"], "house": "Lattafa", "name": "Asad", "inspired_by": "Dior Sauvage Elixir", "designer_price": 150},
-  {"match": ["amber oud gold"], "house": "Al Haramain", "name": "Amber Oud Gold", "inspired_by": "Xerjoff Erba Pura", "designer_price": 210},
-  {"match": ["hawas for him", "hawas"], "house": "Rasasi", "name": "Hawas for Him", "inspired_by": "Invictus Aqua", "designer_price": 85},
-  {"match": ["yara"], "house": "Lattafa", "name": "Yara", "inspired_by": "Sweet gourmand florals", "designer_price": 95},
-  {"match": ["bade'e al oud sublime", "badee al oud sublime"], "house": "Lattafa", "name": "Bade'e Al Oud Sublime", "inspired_by": "Fruity oud blends", "designer_price": 120},
-  {"match": ["qaed al fursan"], "house": "Lattafa", "name": "Qaed Al Fursan", "inspired_by": "Pineapple woody scents", "designer_price": 100},
-  {"match": ["eclaire"], "house": "Lattafa", "name": "Eclaire", "inspired_by": "Caramel gourmands", "designer_price": 140}
+ {
+  "match": [
+   "club de nuit intense man"
+  ],
+  "house": "Armaf",
+  "name": "Club de Nuit Intense Man",
+  "inspired_by": "Creed Aventus",
+  "designer_price": 255
+ },
+ {
+  "match": [
+   "khamrah"
+  ],
+  "house": "Lattafa",
+  "name": "Khamrah",
+  "inspired_by": "Kilian Angels' Share",
+  "designer_price": 245
+ },
+ {
+  "match": [
+   "red temptation"
+  ],
+  "house": "Zara",
+  "name": "Red Temptation",
+  "inspired_by": "Baccarat Rouge 540",
+  "designer_price": 235
+ },
+ {
+  "match": [
+   "asad"
+  ],
+  "house": "Lattafa",
+  "name": "Asad",
+  "inspired_by": "Dior Sauvage Elixir",
+  "designer_price": 150,
+  "exclude": [
+   "zanzibar",
+   "bourbon",
+   "elixir"
+  ]
+ },
+ {
+  "match": [
+   "amber oud gold"
+  ],
+  "house": "Al Haramain",
+  "name": "Amber Oud Gold",
+  "inspired_by": "Xerjoff Erba Pura",
+  "designer_price": 210
+ },
+ {
+  "match": [
+   "hawas for him",
+   "hawas"
+  ],
+  "house": "Rasasi",
+  "name": "Hawas for Him",
+  "inspired_by": "Invictus Aqua",
+  "designer_price": 85,
+  "exclude": [
+   "ice",
+   "fire",
+   "black",
+   "elixir"
+  ]
+ },
+ {
+  "match": [
+   "yara"
+  ],
+  "house": "Lattafa",
+  "name": "Yara",
+  "inspired_by": "Sweet gourmand florals",
+  "designer_price": 95,
+  "exclude": [
+   "moi",
+   "tous",
+   "candy"
+  ]
+ },
+ {
+  "match": [
+   "bade'e al oud sublime",
+   "badee al oud sublime"
+  ],
+  "house": "Lattafa",
+  "name": "Bade'e Al Oud Sublime",
+  "inspired_by": "Fruity oud blends",
+  "designer_price": 120
+ },
+ {
+  "match": [
+   "qaed al fursan"
+  ],
+  "house": "Lattafa",
+  "name": "Qaed Al Fursan",
+  "inspired_by": "Pineapple woody scents",
+  "designer_price": 100
+ },
+ {
+  "match": [
+   "eclaire"
+  ],
+  "house": "Lattafa",
+  "name": "Eclaire",
+  "inspired_by": "Caramel gourmands",
+  "designer_price": 140,
+  "exclude": [
+   "banoffi",
+   "pistache"
+  ]
+ }
 ]

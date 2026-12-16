@@ -33,7 +33,12 @@
   "house": "Lattafa",
   "name": "Asad",
   "inspired_by": "Dior Sauvage Elixir",
-  "designer_price": 150
+  "designer_price": 150,
+  "exclude": [
+   "zanzibar",
+   "bourbon",
+   "elixir"
+  ]
  },
  {
   "match": [
@@ -52,7 +57,13 @@
   "house": "Rasasi",
   "name": "Hawas for Him",
   "inspired_by": "Invictus Aqua",
-  "designer_price": 85
+  "designer_price": 85,
+  "exclude": [
+   "ice",
+   "fire",
+   "black",
+   "elixir"
+  ]
  },
  {
   "match": [
@@ -61,7 +72,12 @@
   "house": "Lattafa",
   "name": "Yara",
   "inspired_by": "Sweet gourmand florals",
-  "designer_price": 95
+  "designer_price": 95,
+  "exclude": [
+   "moi",
+   "tous",
+   "candy"
+  ]
  },
  {
   "match": [
@@ -89,6 +105,10 @@
   "house": "Lattafa",
   "name": "Eclaire",
   "inspired_by": "Caramel gourmands",
-  "designer_price": 140
+  "designer_price": 140,
+  "exclude": [
+   "banoffi",
+   "pistache"
+  ]
  }
 ]

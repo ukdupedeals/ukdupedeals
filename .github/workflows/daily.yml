@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test = send a test message, daily = find and post today's deals"
+        description: "test = send a test message, daily = find and post today's deals, site = update the website only"
         default: test
         type: choice
-        options: [test, daily]
+        options: [test, daily, site]
 
 permissions:
   contents: write
