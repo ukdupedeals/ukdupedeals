@@ -1,15 +1,6 @@
 [
  {
   "match": [
-   "club de nuit intense man"
-  ],
-  "house": "Armaf",
-  "name": "Club de Nuit Intense Man",
-  "inspired_by": "Creed Aventus",
-  "designer_price": 255
- },
- {
-  "match": [
    "khamrah"
   ],
   "house": "Lattafa",
@@ -19,16 +10,18 @@
   "exclude": [
    "dukhan",
    "qahwa"
-  ]
+  ],
+  "popularity": 1
  },
  {
   "match": [
-   "red temptation"
+   "club de nuit intense man"
   ],
-  "house": "Zara",
-  "name": "Red Temptation",
-  "inspired_by": "Baccarat Rouge 540",
-  "designer_price": 235
+  "house": "Armaf",
+  "name": "Club de Nuit Intense Man",
+  "inspired_by": "Creed Aventus",
+  "designer_price": 255,
+  "popularity": 2
  },
  {
   "match": [
@@ -42,16 +35,44 @@
    "zanzibar",
    "bourbon",
    "elixir"
-  ]
+  ],
+  "popularity": 3
  },
  {
   "match": [
-   "amber oud gold"
+   "yara"
   ],
-  "house": "Al Haramain",
-  "name": "Amber Oud Gold",
-  "inspired_by": "Xerjoff Erba Pura",
-  "designer_price": 210
+  "house": "Lattafa",
+  "name": "Yara",
+  "inspired_by": "Sweet gourmand florals",
+  "designer_price": 95,
+  "exclude": [
+   "moi",
+   "tous",
+   "candy"
+  ],
+  "popularity": 4
+ },
+ {
+  "match": [
+   "red temptation"
+  ],
+  "house": "Zara",
+  "name": "Red Temptation",
+  "inspired_by": "Baccarat Rouge 540",
+  "designer_price": 235,
+  "popularity": 5
+ },
+ {
+  "match": [
+   "bade'e al oud sublime",
+   "badee al oud sublime"
+  ],
+  "house": "Lattafa",
+  "name": "Bade'e Al Oud Sublime",
+  "inspired_by": "Fruity oud blends",
+  "designer_price": 120,
+  "popularity": 6
  },
  {
   "match": [
@@ -67,40 +88,8 @@
    "fire",
    "black",
    "elixir"
-  ]
- },
- {
-  "match": [
-   "yara"
   ],
-  "house": "Lattafa",
-  "name": "Yara",
-  "inspired_by": "Sweet gourmand florals",
-  "designer_price": 95,
-  "exclude": [
-   "moi",
-   "tous",
-   "candy"
-  ]
- },
- {
-  "match": [
-   "bade'e al oud sublime",
-   "badee al oud sublime"
-  ],
-  "house": "Lattafa",
-  "name": "Bade'e Al Oud Sublime",
-  "inspired_by": "Fruity oud blends",
-  "designer_price": 120
- },
- {
-  "match": [
-   "qaed al fursan"
-  ],
-  "house": "Lattafa",
-  "name": "Qaed Al Fursan",
-  "inspired_by": "Pineapple woody scents",
-  "designer_price": 100
+  "popularity": 7
  },
  {
   "match": [
@@ -113,6 +102,27 @@
   "exclude": [
    "banoffi",
    "pistache"
-  ]
+  ],
+  "popularity": 8
+ },
+ {
+  "match": [
+   "qaed al fursan"
+  ],
+  "house": "Lattafa",
+  "name": "Qaed Al Fursan",
+  "inspired_by": "Pineapple woody scents",
+  "designer_price": 100,
+  "popularity": 9
+ },
+ {
+  "match": [
+   "amber oud gold"
+  ],
+  "house": "Al Haramain",
+  "name": "Amber Oud Gold",
+  "inspired_by": "Xerjoff Erba Pura",
+  "designer_price": 210,
+  "popularity": 10
  }
 ]

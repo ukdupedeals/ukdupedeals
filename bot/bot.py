@@ -125,6 +125,7 @@ def find_deals(rows, dupes, history):
                 usual = price
             deal = {
                 "id": pid,
+                "popularity": d.get("popularity", 999),
                 "name": first(row, "product_name"),
                 "house": d["house"],
                 "inspired_by": d["inspired_by"],
@@ -145,14 +146,15 @@ def find_deals(rows, dupes, history):
             if key not in best or deal["price"] < best[key]["price"]:
                 best[key] = deal
             break
-    # rank: biggest drop off its usual price first, then saving against the designer
-    return sorted(best.values(), key=lambda x: (x["off_pct"], x["vs_designer_pct"]), reverse=True)[:TOP_N]
+    # rank: most popular dupe first (see "popularity" in data/dupes.json); each one links to its cheapest listing
+    return sorted(best.values(), key=lambda x: x["popularity"])[:TOP_N]
 
 
 def post_deals(deals):
     chat = env("TELEGRAM_CHAT_ID")
     today = date.today().strftime("%A %-d %B")
-    head = f"🔥 <b>Today's top {len(deals)} dupe deals</b> · {today}\n#ad: links are affiliate links."
+    head = (f"🔥 <b>Today's best prices on the most-loved dupes</b> · {today}\n"
+            "We compare UK shops every morning for the cheapest genuine bottle.\n#ad: links are affiliate links.")
     telegram("sendMessage", {"chat_id": chat, "text": head, "parse_mode": "HTML"})
     for i, d in enumerate(deals, 1):
         d = {k: html.escape(v) if isinstance(v, str) and k != "image" else v for k, v in d.items()}

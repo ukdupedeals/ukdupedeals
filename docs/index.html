@@ -101,7 +101,7 @@ footer b{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="tick" aria-hidden="true"><div><span>Six new deals every morning</span><span>Prices checked at UK shops</span><span>Free alerts on Telegram</span><span>Every link labelled #ad</span><span>Six new deals every morning</span><span>Prices checked at UK shops</span><span>Free alerts on Telegram</span><span>Every link labelled #ad</span></div></div>
+<div class="tick" aria-hidden="true"><div><span>The 6 most-loved dupes</span><span>Cheapest genuine bottle, checked daily</span><span>Free alerts on Telegram</span><span>Every link labelled #ad</span><span>The 6 most-loved dupes</span><span>Cheapest genuine bottle, checked daily</span><span>Free alerts on Telegram</span><span>Every link labelled #ad</span></div></div>
 <header class="nav"><div class="wrap">
 <a class="logo" href="#top">UK Dupe <i>Deals</i></a>
 <form id="sf" role="search"><input id="sq" type="search" placeholder="Find a dupe for… e.g. Aventus" aria-label="Find a dupe"><button type="submit">Find</button></form>
@@ -112,8 +112,8 @@ footer b{color:var(--ink)}
 <div>
 <p class="date" id="today-date">Updated today</p>
 <h1 id="headline">Smell like £255.<br><em>Pay £24.99.</em></h1>
-<p class="lead">Every morning we find the six biggest price drops on fragrance dupes at UK shops, so you get the designer scent for a fraction of the price.</p>
-<div class="btns"><a class="btn" href="#today">See today's top 6</a><a class="btn o" href="https://t.me/ukdupedeals">Get Telegram alerts</a></div>
+<p class="lead">We search UK shops every morning for the cheapest genuine bottle of the six most-loved fragrance dupes, so you get the designer scent for a fraction of the price.</p>
+<div class="btns"><a class="btn" href="#today">See the top 6</a><a class="btn o" href="https://t.me/ukdupedeals">Get Telegram alerts</a></div>
 </div>
 <div class="dotd" id="dotd"></div>
 </div></section>
@@ -126,7 +126,7 @@ footer b{color:var(--ink)}
 
 <main>
 <section class="band" id="today"><div class="wrap">
-<div class="head"><div><h2>The rest of <em>today's top 6</em></h2><p class="note">Sample deals for this preview. Live prices start once our UK shop partnerships are approved.</p></div><a class="btn o" href="https://t.me/ukdupedeals">See every deal on Telegram</a></div>
+<div class="head"><div><h2>The rest of <em>the most-loved 6</em></h2><p class="note">Sample deals for this preview. Live prices start once our UK shop partnerships are approved.</p></div><a class="btn o" href="https://t.me/ukdupedeals">See every deal on Telegram</a></div>
 <div class="grid" id="deals"></div>
 </div></section>
 
@@ -143,8 +143,8 @@ footer b{color:var(--ink)}
 <section class="band" id="how"><div class="wrap">
 <h2>How it <em>works</em></h2>
 <div class="steps">
-<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saff)" stroke-width="2.4"><circle cx="17" cy="17" r="11"/><path d="M25 25l10 10"/></svg><h3>We watch the prices</h3><p>Our bot checks UK fragrance shops through the day for real price drops on popular dupes.</p></div>
-<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saff)" stroke-width="2.4"><path d="M20 4l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></svg><h3>We pick the best six</h3><p>The biggest savings make the list each morning, so it's different every day.</p></div>
+<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saff)" stroke-width="2.4"><circle cx="17" cy="17" r="11"/><path d="M25 25l10 10"/></svg><h3>We compare the shops</h3><p>Every morning our bot checks the prices of genuine bottles at the UK shops we work with and keeps the cheapest.</p></div>
+<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saff)" stroke-width="2.4"><path d="M20 4l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></svg><h3>We rank the favourites</h3><p>The six most popular fragrance dupes, most-loved first, each linked to its cheapest price today.</p></div>
 <div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saff)" stroke-width="2.4"><path d="M4 19l32-13-6 28-10-7-5 7v-10l12-10"/></svg><h3>You get the alert</h3><p>New deals go straight to our Telegram channel, often before they sell out.</p></div>
 </div>
 </div></section>
@@ -178,7 +178,7 @@ const deals=data.deals||[];if(!deals.length)return;
 if(!data.sample)document.querySelectorAll(".note").forEach(n=>n.remove());
 const top=deals[0];
 document.getElementById("headline").innerHTML=`Smell like ${gbp(top.designer_price)}.<br><em>Pay ${gbp(top.price)}.</em>`;
-document.getElementById("dotd").innerHTML=`<span class="tag">Deal of the day</span>${pic(top,0)}<div>
+document.getElementById("dotd").innerHTML=`<span class="tag">Most-loved dupe</span>${pic(top,0)}<div>
 <h3>${esc(top.name)}</h3><div class="like">${esc(top.house)} · inspired by ${esc(top.inspired_by)}</div>
 <div class="big">${gbp(top.price)}</div>
 <div class="cmp"><div class="row"><span>Designer</span><div class="bar"><i style="width:100%"></i></div><span>${gbp(top.designer_price)}</span></div>
