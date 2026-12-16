@@ -1,0 +1,171 @@
+"""UK Dupe Deals bot.
+
+Modes:
+  python bot/bot.py test   -> posts one test message to the Telegram channel
+  python bot/bot.py daily  -> reads the Awin product feed, finds the six best dupe deals,
+                              writes docs/deals.json for the website and posts them to Telegram
+
+Settings come from environment variables (GitHub secrets), never from this file:
+  TELEGRAM_BOT_TOKEN  the token BotFather gave you
+  TELEGRAM_CHAT_ID    the channel, e.g. @ukdupedeals
+  AWIN_FEED_URL       the download link of your Awin "Create-a-Feed" product feed (CSV)
+Only the Python standard library is used, so there is nothing to install.
+"""
+import csv
+import html
+import gzip
+import io
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DUPES = ROOT / "data" / "dupes.json"
+HISTORY = ROOT / "data" / "price_history.json"
+SITE_DEALS = ROOT / "docs" / "deals.json"
+TOP_N = 6
+
+
+def env(name, required=True):
+    value = os.environ.get(name, "").strip()
+    if required and not value:
+        sys.exit(f"Missing setting {name}. Add it under GitHub > Settings > Secrets and variables > Actions.")
+    return value
+
+
+def telegram(method, payload):
+    token = env("TELEGRAM_BOT_TOKEN")
+    data = urllib.parse.urlencode(payload).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=data)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        # Never print the URL: it contains the token.
+        sys.exit(f"Telegram refused {method}: {e.code} {e.read().decode(errors='replace')}")
+
+
+def money(v):
+    return f"£{v:,.2f}".replace(".00", "")
+
+
+def num(v):
+    try:
+        return float(str(v).replace("£", "").replace(",", "").strip())
+    except ValueError:
+        return 0.0
+
+
+def load_feed(url):
+    with urllib.request.urlopen(url, timeout=120) as r:
+        raw = r.read()
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace"))))
+
+
+def first(row, *keys):
+    for k in keys:
+        if row.get(k):
+            return row[k].strip()
+    return ""
+
+
+def find_deals(rows, dupes, history):
+    """Match feed products to known dupes and work out each one's saving."""
+    best = {}
+    for row in rows:
+        name = first(row, "product_name").lower()
+        if not name or first(row, "in_stock") in ("0", "no", "false"):
+            continue
+        for d in dupes:
+            if not any(m in name for m in d["match"]):
+                continue
+            price = num(first(row, "search_price", "store_price", "display_price"))
+            was = num(first(row, "product_price_old", "rrp_price", "base_price"))
+            pid = first(row, "aw_product_id", "merchant_product_id") or name
+            seen = history.get(pid, {})
+            usual = max(was, seen.get("high", 0))
+            if price <= 0:
+                continue
+            if usual <= price:
+                usual = price
+            deal = {
+                "id": pid,
+                "name": first(row, "product_name"),
+                "house": d["house"],
+                "inspired_by": d["inspired_by"],
+                "designer_price": d["designer_price"],
+                "price": round(price, 2),
+                "was": round(usual, 2),
+                "off_pct": round((usual - price) / usual * 100),
+                "vs_designer_pct": round((1 - price / d["designer_price"]) * 100),
+                "shop": first(row, "merchant_name"),
+                "link": first(row, "aw_deep_link", "merchant_deep_link"),
+                "image": first(row, "merchant_image_url", "aw_image_url", "large_image"),
+            }
+            history[pid] = {"high": max(usual, seen.get("high", 0)), "last": price, "seen": str(date.today())}
+            key = d["name"]
+            # keep the cheapest listing of each dupe
+            if key not in best or deal["price"] < best[key]["price"]:
+                best[key] = deal
+            break
+    # rank: biggest drop off its usual price first, then saving against the designer
+    return sorted(best.values(), key=lambda x: (x["off_pct"], x["vs_designer_pct"]), reverse=True)[:TOP_N]
+
+
+def post_deals(deals):
+    chat = env("TELEGRAM_CHAT_ID")
+    today = date.today().strftime("%A %-d %B")
+    head = f"🔥 <b>Today's top {len(deals)} dupe deals</b> · {today}\n#ad: links are affiliate links."
+    telegram("sendMessage", {"chat_id": chat, "text": head, "parse_mode": "HTML"})
+    for i, d in enumerate(deals, 1):
+        d = {k: html.escape(v) if isinstance(v, str) and k != "image" else v for k, v in d.items()}
+        text = (
+            f"<b>{i}. {d['name']}</b> ({d['house']})\n"
+            f"Inspired by {d['inspired_by']}\n"
+            f"💷 <b>{money(d['price'])}</b>"
+            + (f" <s>{money(d['was'])}</s> ({d['off_pct']}% off)" if d["off_pct"] > 0 else "")
+            + f"\n🏷 {d['vs_designer_pct']}% less than the designer (about {money(d['designer_price'])})\n"
+            f"🛒 {d['shop']}\n"
+            f"👉 <a href=\"{d['link']}\">View deal</a> #ad"
+        )
+        if d.get("image"):
+            telegram("sendPhoto", {"chat_id": chat, "photo": d["image"], "caption": text, "parse_mode": "HTML"})
+        else:
+            telegram("sendMessage", {"chat_id": chat, "text": text, "parse_mode": "HTML"})
+        time.sleep(2)
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "daily"
+    if mode == "test":
+        telegram("sendMessage", {
+            "chat_id": env("TELEGRAM_CHAT_ID"),
+            "text": "✅ UK Dupe Deals bot is connected. Daily fragrance dupe deals are coming soon!",
+        })
+        print("Test message sent.")
+        return
+    dupes = json.loads(DUPES.read_text())
+    history = json.loads(HISTORY.read_text()) if HISTORY.exists() else {}
+    rows = load_feed(env("AWIN_FEED_URL"))
+    print(f"Feed rows: {len(rows)}")
+    deals = find_deals(rows, dupes, history)
+    print(f"Deals found: {len(deals)}")
+    HISTORY.write_text(json.dumps(history, indent=1, sort_keys=True))
+    if not deals:
+        print("No matching dupes in the feed today; website and channel left as they are.")
+        return
+    SITE_DEALS.write_text(json.dumps({"updated": str(date.today()), "sample": False, "deals": deals}, indent=1))
+    (ROOT / "docs" / "dupes.json").write_text(json.dumps(dupes, indent=1))
+    if os.environ.get("POST_TO_TELEGRAM", "1") == "1":
+        post_deals(deals)
+
+
+if __name__ == "__main__":
+    main()

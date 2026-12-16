@@ -1,0 +1,90 @@
+{
+ "updated": "sample",
+ "sample": true,
+ "deals": [
+  {
+   "id": "2",
+   "name": "Red Temptation",
+   "house": "Zara",
+   "inspired_by": "Baccarat Rouge 540",
+   "designer_price": 235,
+   "price": 17.99,
+   "was": 22.99,
+   "off_pct": 22,
+   "vs_designer_pct": 92,
+   "shop": "Sample shop",
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "0",
+   "name": "Club de Nuit Intense Man",
+   "house": "Armaf",
+   "inspired_by": "Creed Aventus",
+   "designer_price": 255,
+   "price": 24.99,
+   "was": 34.99,
+   "off_pct": 29,
+   "vs_designer_pct": 90,
+   "shop": "Sample shop",
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "1",
+   "name": "Khamrah EDP",
+   "house": "Lattafa",
+   "inspired_by": "Kilian Angels' Share",
+   "designer_price": 245,
+   "price": 27.5,
+   "was": 39.99,
+   "off_pct": 31,
+   "vs_designer_pct": 89,
+   "shop": "Sample shop",
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "3",
+   "name": "Asad EDP",
+   "house": "Lattafa",
+   "inspired_by": "Dior Sauvage Elixir",
+   "designer_price": 150,
+   "price": 22.49,
+   "was": 32.99,
+   "off_pct": 32,
+   "vs_designer_pct": 85,
+   "shop": "Sample shop",
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "5",
+   "name": "Qaed Al Fursan",
+   "house": "Lattafa",
+   "inspired_by": "Pineapple woody scents",
+   "designer_price": 100,
+   "price": 16.99,
+   "was": 24.99,
+   "off_pct": 32,
+   "vs_designer_pct": 83,
+   "shop": "Sample shop",
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "4",
+   "name": "Amber Oud Gold",
+   "house": "Al Haramain",
+   "inspired_by": "Xerjoff Erba Pura",
+   "designer_price": 210,
+   "price": 44.99,
+   "was": 59.99,
+   "off_pct": 25,
+   "vs_designer_pct": 79,
+   "shop": "Sample shop",
+   "link": "",
+   "image": ""
+  }
+ ]
+}
