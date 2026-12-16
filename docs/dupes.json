@@ -15,7 +15,11 @@
   "house": "Lattafa",
   "name": "Khamrah",
   "inspired_by": "Kilian Angels' Share",
-  "designer_price": 245
+  "designer_price": 245,
+  "exclude": [
+   "dukhan",
+   "qahwa"
+  ]
  },
  {
   "match": [

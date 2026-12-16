@@ -92,6 +92,15 @@ def is_full_bottle(name):
     return not ml or max(ml) >= 50
 
 
+HOUSES = ("lattafa", "armaf", "afnan", "rasasi", "al haramain", "maison alhambra", "fragrance world",
+          "ard al zaafaran", "zara", "paris corner", "french avenue", "emir", "al wataniah", "khadlaj")
+
+
+def other_house(name, house):
+    """True if the product is clearly made by a different house than the dupe we know."""
+    return any(h in name for h in HOUSES if h != house.lower())
+
+
 def find_deals(rows, dupes, history):
     """Match feed products to known dupes and work out each one's saving."""
     best = {}
@@ -102,7 +111,8 @@ def find_deals(rows, dupes, history):
         if not is_full_bottle(name):
             continue
         for d in dupes:
-            if not any(m in name for m in d["match"]) or any(x in name for x in d.get("exclude", [])):
+            if (not any(m in name for m in d["match"]) or any(x in name for x in d.get("exclude", []))
+                    or other_house(name, d["house"])):
                 continue
             price = num(first(row, "search_price", "store_price", "display_price"))
             was = num(first(row, "product_price_old", "rrp_price", "base_price"))
