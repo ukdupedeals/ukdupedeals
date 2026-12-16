@@ -3,46 +3,52 @@
  "sample": false,
  "deals": [
   {
-   "id": "43494950671",
-   "name": "Khamrah Perfume Deodorant 200ml by Lattafa Unisex",
-   "house": "Lattafa",
-   "inspired_by": "Kilian Angels' Share",
-   "designer_price": 245,
-   "price": 6.99,
-   "was": 6.99,
-   "off_pct": 0,
-   "vs_designer_pct": 97,
-   "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
-   "link": "https://www.awin1.com/pclick.php?p=43494950671&a=3190581&m=123248",
-   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/KhamarahDeodarant.jpg?v=1726454760"
-  },
-  {
-   "id": "43494950727",
-   "name": "Yara 10ml concentrated Roll-on Oil",
+   "id": "43494950235",
+   "name": "Yara Eau De Parfum 50ml Ard Al Zaafaran",
    "house": "Lattafa",
    "inspired_by": "Sweet gourmand florals",
    "designer_price": 95,
-   "price": 4.2,
-   "was": 4.2,
+   "price": 8.01,
+   "was": 8.01,
    "off_pct": 0,
-   "vs_designer_pct": 96,
+   "vs_designer_pct": 92,
    "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
-   "link": "https://www.awin1.com/pclick.php?p=43494950727&a=3190581&m=123248",
-   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/Yara10perfumeOilbottle.png?v=1727987899"
+   "link": "https://www.awin1.com/pclick.php?p=43494950235&a=3190581&m=123248",
+   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/Yara50mlSprayEDPBottle.jpg?v=1742437029",
+   "new": false,
+   "dropped": false
   },
   {
-   "id": "43494950606",
-   "name": "Asad Zanzibar for Men 100ml Eau de Parfum by Lattafa",
+   "id": "43494950256",
+   "name": "Lattafa Khamrah Dukhan 100ml EDP",
    "house": "Lattafa",
-   "inspired_by": "Dior Sauvage Elixir",
-   "designer_price": 150,
-   "price": 17.3,
-   "was": 17.3,
+   "inspired_by": "Kilian Angels' Share",
+   "designer_price": 245,
+   "price": 29.99,
+   "was": 29.99,
    "off_pct": 0,
    "vs_designer_pct": 88,
    "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
-   "link": "https://www.awin1.com/pclick.php?p=43494950606&a=3190581&m=123248",
-   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/Asad_Zanzibar_EDP_Parfum_by_Lattafa_bottle.jpg?v=1735858166"
+   "link": "https://www.awin1.com/pclick.php?p=43494950256&a=3190581&m=123248",
+   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/Khamrah_Dukhan_bottle.jpg?v=1764988852",
+   "new": false,
+   "dropped": false
+  },
+  {
+   "id": "43494950525",
+   "name": "Lattafa Asad Eau De Parfum 100ml For Men",
+   "house": "Lattafa",
+   "inspired_by": "Dior Sauvage Elixir",
+   "designer_price": 150,
+   "price": 19.99,
+   "was": 19.99,
+   "off_pct": 0,
+   "vs_designer_pct": 87,
+   "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
+   "link": "https://www.awin1.com/pclick.php?p=43494950525&a=3190581&m=123248",
+   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/AsadMain.jpg?v=1683748573",
+   "new": false,
+   "dropped": false
   },
   {
    "id": "43494950531",
@@ -56,7 +62,9 @@
    "vs_designer_pct": 83,
    "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
    "link": "https://www.awin1.com/pclick.php?p=43494950531&a=3190581&m=123248",
-   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/QaedAlFursanbottlefront2.jpg?v=1684956347"
+   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/QaedAlFursanbottlefront2.jpg?v=1684956347",
+   "new": false,
+   "dropped": false
   },
   {
    "id": "43494950560",
@@ -70,7 +78,9 @@
    "vs_designer_pct": 79,
    "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
    "link": "https://www.awin1.com/pclick.php?p=43494950560&a=3190581&m=123248",
-   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/Badee_Al_Oud_Sublime_by_lattafa_Bottle.jpg?v=1727494162"
+   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/Badee_Al_Oud_Sublime_by_lattafa_Bottle.jpg?v=1727494162",
+   "new": false,
+   "dropped": false
   },
   {
    "id": "43494950237",
@@ -84,7 +94,9 @@
    "vs_designer_pct": 76,
    "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
    "link": "https://www.awin1.com/pclick.php?p=43494950237&a=3190581&m=123248",
-   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/EclaireFrontPAge.jpg?v=1744399391"
+   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/EclaireFrontPAge.jpg?v=1744399391",
+   "new": false,
+   "dropped": false
   }
  ]
 }
