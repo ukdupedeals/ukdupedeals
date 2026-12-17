@@ -44,12 +44,17 @@ def telegram(method, payload):
     token = env("TELEGRAM_BOT_TOKEN")
     data = urllib.parse.urlencode(payload).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=data)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        # Never print the URL: it contains the token.
-        sys.exit(f"Telegram refused {method}: {e.code} {e.read().decode(errors='replace')}")
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            # Never print the URL: it contains the token.
+            sys.exit(f"Telegram refused {method}: {e.code} {e.read().decode(errors='replace')}")
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            if attempt == 3:
+                sys.exit(f"Could not reach Telegram after 4 tries: {getattr(e, 'reason', e)}")
+            time.sleep(5 * (attempt + 1))  # network blip: wait and try again
 
 
 def money(v):
