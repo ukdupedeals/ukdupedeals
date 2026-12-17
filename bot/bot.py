@@ -2,6 +2,7 @@
 
 Modes:
   python bot/bot.py test   -> posts one test message to the Telegram channel
+  python bot/bot.py post   -> like daily, but posts all of today's six even if no price dropped
   python bot/bot.py site   -> like daily, but only updates the website (no Telegram posts)
   python bot/bot.py daily  -> reads the Awin product feed, finds the six best dupe deals,
                               writes docs/deals.json for the website and posts them to Telegram
@@ -197,7 +198,7 @@ def main():
         return
     SITE_DEALS.write_text(json.dumps({"updated": str(date.today()), "sample": False, "deals": deals}, indent=1))
     (ROOT / "docs" / "dupes.json").write_text(json.dumps(dupes, indent=1))
-    fresh = [d for d in deals if d["new"] or d["dropped"]]
+    fresh = deals if mode == "post" else [d for d in deals if d["new"] or d["dropped"]]
     print(f"New or cheaper than last time: {len(fresh)}")
     if fresh and os.environ.get("POST_TO_TELEGRAM", "1") == "1":
         post_deals(fresh)
