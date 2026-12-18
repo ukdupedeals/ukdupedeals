@@ -1,0 +1,7 @@
+name = "ukdupedeals-mcp"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Where the website publishes prices.json and dupes.json
+SITE_URL = "https://ukdupedeals.github.io/ukdupedeals/"
