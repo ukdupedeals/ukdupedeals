@@ -141,7 +141,8 @@ def find_deals(rows, dupes, history):
                 "price": round(price, 2),
                 "was": round(usual, 2),
                 "off_pct": round((usual - price) / usual * 100),
-                "vs_designer_pct": round((1 - price / d["designer_price"]) * 100),
+                # no designer_price = a scent style, not one designer perfume: no comparison is shown
+                "vs_designer_pct": round((1 - price / d["designer_price"]) * 100) if d.get("designer_price") else None,
                 "shop": first(row, "merchant_name"),
                 "link": first(row, "aw_deep_link", "merchant_deep_link"),
                 "image": first(row, "merchant_image_url", "aw_image_url", "large_image"),
@@ -168,11 +169,12 @@ def post_deals(deals):
         d = {k: html.escape(v) if isinstance(v, str) and k != "image" else v for k, v in d.items()}
         text = (
             f"<b>{i}. {d['name']}</b> ({d['house']})\n"
-            f"Inspired by {d['inspired_by']}\n"
-            f"💷 <b>{money(d['price'])}</b>"
+            + (f"Inspired by {d['inspired_by']}\n" if d["designer_price"] else f"Scent style: {d['inspired_by']}\n")
+            + f"💷 <b>{money(d['price'])}</b>"
             + (f" <s>{money(d['was'])}</s> ({d['off_pct']}% off)" if d["off_pct"] > 0 else "")
-            + f"\n🏷 {d['vs_designer_pct']}% less than the designer (about {money(d['designer_price'])})\n"
-            f"🛒 {d['shop']}\n"
+            + (f"\n🏷 {d['vs_designer_pct']}% less than the designer (about {money(d['designer_price'])})\n"
+               if d["designer_price"] else "\n🏷 Make savings on dupes\n")
+            + f"🛒 {d['shop']}\n"
             f"👉 <a href=\"{d['link']}\">View deal</a> #ad"
         )
         if d.get("image"):

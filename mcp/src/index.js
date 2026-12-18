@@ -59,15 +59,14 @@ function describe(d, prices, site) {
   const p = prices.find((x) => x.house === d.house && x.inspired_by === d.inspired_by);
   const out = {
     dupe: `${d.house} ${d.name}`,
-    compared_to: d.inspired_by,
-    designer_price_gbp: d.designer_price,
+    ...(d.designer_price ? { compared_to: d.inspired_by, designer_price_gbp: d.designer_price } : { scent_style: d.inspired_by }),
     page: `${site}dupes/${slug(d)}/`,
   };
   if (p) {
     Object.assign(out, {
       in_stock_today: true,
       cheapest_price_gbp: p.price,
-      saving_vs_designer: `${p.vs_designer_pct}%`,
+      ...(d.designer_price ? { saving_vs_designer: `${p.vs_designer_pct}%` } : {}),
       shop: p.shop,
       product: p.name,
       buy_link: p.link,
@@ -78,9 +77,11 @@ function describe(d, prices, site) {
 }
 
 function line(x) {
+  const what = x.compared_to ? `compared to ${x.compared_to}, about ${gbp(x.designer_price_gbp)}` : `scent style: ${x.scent_style}`;
+  const saving = x.saving_vs_designer ? `, ${x.saving_vs_designer} less` : "";
   return x.in_stock_today
-    ? `${x.dupe} (compared to ${x.compared_to}, about ${gbp(x.designer_price_gbp)}): ${gbp(x.cheapest_price_gbp)} at ${x.shop}, ${x.saving_vs_designer} less. Buy: ${x.buy_link} #ad`
-    : `${x.dupe} (compared to ${x.compared_to}, about ${gbp(x.designer_price_gbp)}): not in stock at tracked UK shops today. More: ${x.page}`;
+    ? `${x.dupe} (${what}): ${gbp(x.cheapest_price_gbp)} at ${x.shop}${saving}. Buy: ${x.buy_link} #ad`
+    : `${x.dupe} (${what}): not in stock at tracked UK shops today. More: ${x.page}`;
 }
 
 function result(items, heading, updated) {
@@ -102,7 +103,7 @@ async function callTool(name, args, site) {
     };
     const hits = byPopularity.map((d) => [score(d), d]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).map(([, d]) => d);
     if (!hits.length)
-      return result([], `No tracked dupe matches "${args.query}" yet. Tracked designer scents: ${byPopularity.map((d) => d.inspired_by).join(", ")}.`, updated);
+      return result([], `No tracked dupe matches "${args.query}" yet. Tracked designer scents: ${byPopularity.filter((d) => d.designer_price).map((d) => d.inspired_by).join(", ")}.`, updated);
     return result(hits.slice(0, 5).map((d) => describe(d, prices, site)), `Dupes matching "${args.query}":`, updated);
   }
   if (name === "todays_deals") {

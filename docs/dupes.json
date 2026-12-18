@@ -45,7 +45,7 @@
   "house": "Lattafa",
   "name": "Yara",
   "inspired_by": "Sweet gourmand florals",
-  "designer_price": 95,
+  "designer_price": null,
   "exclude": [
    "moi",
    "tous",
@@ -71,7 +71,7 @@
   "house": "Lattafa",
   "name": "Bade'e Al Oud Sublime",
   "inspired_by": "Fruity oud blends",
-  "designer_price": 120,
+  "designer_price": null,
   "popularity": 6
  },
  {
@@ -98,7 +98,7 @@
   "house": "Lattafa",
   "name": "Eclaire",
   "inspired_by": "Caramel gourmands",
-  "designer_price": 140,
+  "designer_price": null,
   "exclude": [
    "banoffi",
    "pistache"
@@ -112,7 +112,7 @@
   "house": "Lattafa",
   "name": "Qaed Al Fursan",
   "inspired_by": "Pineapple woody scents",
-  "designer_price": 100,
+  "designer_price": null,
   "popularity": 9
  },
  {

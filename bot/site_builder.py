@@ -40,6 +40,18 @@ def nice_date(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%A %-d %B %Y")
 
 
+def like(x, bold=False):
+    """'inspired by Creed Aventus' for a designer scent, 'scent style: ...' when no designer is named."""
+    name = f"<b>{esc(x['inspired_by'])}</b>" if bold else esc(x["inspired_by"])
+    return f"inspired by {name}" if x.get("designer_price") else f"scent style: {name}"
+
+
+def saving(x):
+    if x.get("designer_price") and x.get("vs_designer_pct") is not None:
+        return f"{x['vs_designer_pct']}% less than the designer"
+    return "Make savings on dupes"
+
+
 def link_attrs(x):
     return f'href="{esc(x["link"])}" target="_blank" rel="sponsored noopener"' if x.get("link") else 'href="#today"'
 
@@ -60,12 +72,14 @@ def replace_block(text, name, content):
 
 def dotd_html(top):
     off = f" · {top['off_pct']}% off its usual price" if top.get("off_pct", 0) > 0 else ""
-    width = max(3, round(top["price"] / top["designer_price"] * 100))
+    cmp = ""
+    if top.get("designer_price"):
+        width = max(3, round(top["price"] / top["designer_price"] * 100))
+        cmp = (f'<div class="cmp"><div class="row"><span>Designer</span><div class="bar"><i style="width:100%"></i></div><span>{gbp(top["designer_price"])}</span></div>'
+               f'<div class="row"><span>This dupe</span><div class="bar d"><i style="width:{width}%"></i></div><span>{gbp(top["price"])}</span></div></div>')
     return (f'<span class="tag">Most-loved dupe</span>{pic(top)}<div>'
-            f'<h3>{esc(top["name"])}</h3><div class="like">{esc(top["house"])} · inspired by {esc(top["inspired_by"])}</div>'
-            f'<div class="big">{gbp(top["price"])}</div>'
-            f'<div class="cmp"><div class="row"><span>Designer</span><div class="bar"><i style="width:100%"></i></div><span>{gbp(top["designer_price"])}</span></div>'
-            f'<div class="row"><span>This dupe</span><div class="bar d"><i style="width:{width}%"></i></div><span>{gbp(top["price"])}</span></div></div>'
+            f'<h3>{esc(top["name"])}</h3><div class="like">{esc(top["house"])} · {like(top)}</div>'
+            f'<div class="big">{gbp(top["price"])}</div>{cmp}'
             f'<a class="btn" {link_attrs(top)}>View deal</a><div class="ad" style="color:#d9bfc7">{esc(top.get("shop"))} · #ad{off}</div></div>')
 
 
@@ -73,8 +87,8 @@ def card_html(x, rank):
     off = f'<span class="off">−{x["off_pct"]}%</span>' if x.get("off_pct", 0) > 0 else ""
     was = f'<s>{gbp(x["was"])}</s>' if x.get("was", 0) > x["price"] else ""
     return (f'<article class="card"><div class="img">{pic(x)}{off}<span class="rank">{rank}</span></div>'
-            f'<h3>{esc(x["name"])}</h3><div class="like">{esc(x["house"])} · inspired by <b>{esc(x["inspired_by"])}</b></div>'
-            f'<div class="price">{gbp(x["price"])}{was}</div><div class="save">{x["vs_designer_pct"]}% less than the designer</div>'
+            f'<h3>{esc(x["name"])}</h3><div class="like">{esc(x["house"])} · {like(x, bold=True)}</div>'
+            f'<div class="price">{gbp(x["price"])}{was}</div><div class="save">{saving(x)}</div>'
             f'<a class="btn o" {link_attrs(x)}>View deal</a><span class="ad">{esc(x.get("shop"))} · #ad</span></article>')
 
 
@@ -84,15 +98,16 @@ def table_html(dupes, prices):
         p = prices.get(d["name"])
         price = f'<a {link_attrs(p)}>{gbp(p["price"])}</a> <small>#ad</small>' if p else "Not in stock today"
         rows.append(f'<tr><td><a href="dupes/{slug(d)}/">{esc(d["house"])} {esc(d["name"])}</a></td>'
-                    f'<td>{esc(d["inspired_by"])}</td><td>about {gbp(d["designer_price"])}</td><td>{price}</td></tr>')
-    return ('<table><thead><tr><th>Dupe</th><th>Inspired by</th><th>Designer price</th><th>Cheapest UK price today</th></tr></thead>'
+                    f'<td>{like(d).capitalize()}</td><td>{"about " + gbp(d["designer_price"]) if d.get("designer_price") else "–"}</td><td>{price}</td></tr>')
+    return ('<table><thead><tr><th>Dupe</th><th>Smells like</th><th>Designer price</th><th>Cheapest UK price today</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table>')
 
 
 def product_ld(x, page_url):
     """schema.org Product data, so search engines and AI tools can read the price reliably."""
     item = {"@type": "Product", "name": x["name"], "brand": {"@type": "Brand", "name": x["house"]},
-            "description": f"{x['house']} {x['name']}, a fragrance often compared to {x['inspired_by']}.",
+            "description": (f"{x['house']} {x['name']}, a fragrance often compared to {x['inspired_by']}."
+                            if x.get("designer_price") else f"{x['house']} {x['name']}, an affordable fragrance. Scent style: {x['inspired_by'].lower()}."),
             "url": page_url}
     if x.get("image"):
         item["image"] = x["image"]
@@ -112,7 +127,9 @@ def build_home(data, dupes, prices):
     page = (DOCS / "index.html").read_text()
     top = deals[0]
     page = replace_block(page, "date", f"Updated {nice_date(data['updated'])}")
-    page = replace_block(page, "headline", f"Smell like {gbp(top['designer_price'])}.<br><em>Pay {gbp(top['price'])}.</em>")
+    headline = (f"Smell like {gbp(top['designer_price'])}.<br><em>Pay {gbp(top['price'])}.</em>" if top.get("designer_price")
+                else f"Today's most-loved dupe.<br><em>Just {gbp(top['price'])}.</em>")
+    page = replace_block(page, "headline", headline)
     page = replace_block(page, "dotd", dotd_html(top))
     page = replace_block(page, "deals", "".join(card_html(x, i) for i, x in enumerate(deals[1:], 2)))
     page = replace_block(page, "note", '<p class="note">Sample deals for this preview.</p>' if data.get("sample") else "")
@@ -159,13 +176,12 @@ footer{{font-size:14px;color:var(--soft);border-top:1px solid var(--line);paddin
 <main>
 <p class="soft">Updated {updated}</p>
 <h1>{h1}</h1>
-<p>{house} {name} is an independent fragrance often compared to <b>{inspired}</b>, which costs about {designer}. We check UK shops every morning for the cheapest genuine bottle.</p>
+<p>{intro} We check UK shops every morning for the cheapest genuine bottle.</p>
 {offer}
 <h2>{name} at a glance</h2>
 <table>
 <tr><th>Made by</th><td>{house}</td></tr>
-<tr><th>Often compared to</th><td>{inspired}</td></tr>
-<tr><th>Designer price</th><td>about {designer}</td></tr>
+{glance}
 <tr><th>Cheapest UK price today</th><td>{today}</td></tr>
 </table>
 <h2>Get price-drop alerts</h2>
@@ -173,7 +189,7 @@ footer{{font-size:14px;color:var(--soft);border-top:1px solid var(--line);paddin
 <p><a href="../../#finder">See every dupe we track</a></p>
 </main>
 <footer><p><b>Ad disclosure:</b> links on this page are affiliate links (#ad). If you buy through them we may earn a small commission, at no extra cost to you.</p>
-<p>{house} {name} is not made by, or connected with, the designer brand named. "Often compared to" describes how people describe the scent, not an official link. Prices change often, so check the shop's price before you buy.</p></footer>
+<p>{house} {name} is not made by, or connected with, any designer brand named. "Often compared to" describes how people describe the scent, not an official link. Prices change often, so check the shop's price before you buy.</p></footer>
 </body>
 </html>
 """
@@ -190,14 +206,24 @@ def build_dupe_pages(dupes, prices, updated):
         if p:
             off = f" ({p['off_pct']}% off its usual price)" if p.get("off_pct", 0) > 0 else ""
             offer = (f'<div class="box">{pic(p)}<div><div class="soft">Cheapest today at {esc(p.get("shop"))}</div>'
-                     f'<div class="big">{gbp(p["price"])}</div><div>{p["vs_designer_pct"]}% less than the designer{off}</div>'
+                     f'<div class="big">{gbp(p["price"])}</div><div>{saving(p)}{off}</div>'
                      f'<a class="btn" {link_attrs(p)}>View deal</a> <span class="soft">#ad</span></div></div>')
             today = f'{gbp(p["price"])} at {esc(p.get("shop"))}'
         else:
             offer = '<p class="soft">Not in stock at the UK shops we track today. Join the Telegram channel to hear when it is.</p>'
             today = "Not in stock today"
-        title = f"{d['house']} {d['name']}, inspired by {d['inspired_by']}: best UK price today"
-        desc = (f"{d['house']} {d['name']} is often compared to {d['inspired_by']} (about {gbp(d['designer_price'])}). "
+        named = bool(d.get("designer_price"))
+        title = (f"{d['house']} {d['name']}, {like(d)}: best UK price today" if named
+                 else f"{d['house']} {d['name']} ({d['inspired_by'].lower()}): best UK price today")
+        about = (f"{d['house']} {d['name']} is often compared to {d['inspired_by']} (about {gbp(d['designer_price'])})." if named
+                 else f"{d['house']} {d['name']} is an affordable fragrance. Scent style: {d['inspired_by'].lower()}.")
+        intro = (f"{esc(d['house'])} {esc(d['name'])} is an independent fragrance often compared to <b>{esc(d['inspired_by'])}</b>, "
+                 f"which costs about {gbp(d['designer_price'])}." if named
+                 else f"{esc(d['house'])} {esc(d['name'])} is an affordable fragrance. Scent style: {esc(d['inspired_by'].lower())}.")
+        glance = (f"<tr><th>Often compared to</th><td>{esc(d['inspired_by'])}</td></tr>"
+                  f"<tr><th>Designer price</th><td>about {gbp(d['designer_price'])}</td></tr>" if named
+                  else f"<tr><th>Scent style</th><td>{esc(d['inspired_by'])}</td></tr>")
+        desc = (about + " "
                 + (f"Cheapest genuine UK bottle today: {gbp(p['price'])}." if p else "Checked at UK shops every morning."))
         ld = product_ld({**d, **(p or {}), "name": f"{d['house']} {d['name']}"}, url)
         ld = {"@context": "https://schema.org", **ld}
@@ -205,7 +231,7 @@ def build_dupe_pages(dupes, prices, updated):
             title=esc(title), desc=esc(desc), url=esc(url), h1=esc(title),
             og_image=f'<meta property="og:image" content="{esc(p["image"])}">' if p and p.get("image") else "",
             ld=ld_script(ld), updated=nice_date(updated), house=esc(d["house"]), name=esc(d["name"]),
-            inspired=esc(d["inspired_by"]), designer=gbp(d["designer_price"]), offer=offer, today=today,
+            intro=intro, glance=glance, offer=offer, today=today,
             telegram=TELEGRAM)
         (out / s).mkdir(parents=True, exist_ok=True)
         (out / s / "index.html").write_text(page)
@@ -238,8 +264,9 @@ def build_llms(dupes, prices, updated):
     for d in sorted(dupes, key=lambda d: d.get("popularity", 999)):
         p = prices.get(d["name"])
         price = f"{gbp(p['price'])} today at {p.get('shop')}" if p else "not in stock today"
-        lines.append(f"- [{d['house']} {d['name']}]({SITE}dupes/{slug(d)}/): often compared to {d['inspired_by']} "
-                     f"(about {gbp(d['designer_price'])}); {price}")
+        what = (f"often compared to {d['inspired_by']} (about {gbp(d['designer_price'])})" if d.get("designer_price")
+                else f"scent style: {d['inspired_by']}")
+        lines.append(f"- [{d['house']} {d['name']}]({SITE}dupes/{slug(d)}/): {what}; {price}")
     lines += ["", "## Contact and alerts", f"- [Telegram channel]({TELEGRAM})", ""]
     (DOCS / "llms.txt").write_text("\n".join(lines))
 
@@ -262,8 +289,8 @@ def build_feed(data):
     for e in log:
         when = datetime.strptime(e["date"], "%Y-%m-%d").replace(hour=8, tzinfo=timezone.utc)
         lis = "".join(
-            f'<li><b>{esc(x["name"])}</b> ({esc(x["house"])}), inspired by {esc(x["inspired_by"])}: '
-            f'<b>{gbp(x["price"])}</b>, {x["vs_designer_pct"]}% less than the designer. '
+            f'<li><b>{esc(x["name"])}</b> ({esc(x["house"])}), {like(x)}: '
+            f'<b>{gbp(x["price"])}</b>. {saving(x)}. '
             f'<a {link_attrs(x)}>View deal</a> #ad</li>' for x in e["deals"])
         content = (f"<p>Today's cheapest UK prices on the most-loved fragrance dupes.</p><ol>{lis}</ol>"
                    "<p>#ad: links are affiliate links. We may earn a small commission at no extra cost to you.</p>")
@@ -284,7 +311,14 @@ def build(data, dupes, all_deals=None):
     for x in all_deals:
         d = next((d for d in dupes if d["inspired_by"] == x["inspired_by"] and d["house"] == x["house"]), None)
         if d:
+            # the dupe list is the source of truth for designer prices (a scent style has none)
+            x["designer_price"] = d.get("designer_price")
+            if not x["designer_price"]:
+                x["vs_designer_pct"] = None
             prices[d["name"]] = x
+    for x in data["deals"]:
+        x.update({k: v for k, v in next((p for p in all_deals if p.get("id") == x.get("id")), {}).items()
+                  if k in ("designer_price", "vs_designer_pct")})
     (DOCS / "prices.json").write_text(json.dumps({"updated": data["updated"], "prices": all_deals}, indent=1))
     build_home(data, dupes, prices)
     build_dupe_pages(dupes, prices, data["updated"])
