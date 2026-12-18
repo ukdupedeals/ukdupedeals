@@ -26,6 +26,8 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
+import site_builder as site
+
 ROOT = Path(__file__).resolve().parent.parent
 DUPES = ROOT / "data" / "dupes.json"
 HISTORY = ROOT / "data" / "price_history.json"
@@ -153,7 +155,7 @@ def find_deals(rows, dupes, history):
                 best[key] = deal
             break
     # rank: most popular dupe first (see "popularity" in data/dupes.json); each one links to its cheapest listing
-    return sorted(best.values(), key=lambda x: x["popularity"])[:TOP_N]
+    return sorted(best.values(), key=lambda x: x["popularity"])
 
 
 def post_deals(deals):
@@ -195,14 +197,17 @@ def main():
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else {}
     rows = load_feed(env("AWIN_FEED_URL"))
     print(f"Feed rows: {len(rows)}")
-    deals = find_deals(rows, dupes, history)
-    print(f"Deals found: {len(deals)}")
+    all_deals = find_deals(rows, dupes, history)
+    deals = all_deals[:TOP_N]
+    print(f"Dupes in stock: {len(all_deals)}, showing the top {len(deals)}")
     HISTORY.write_text(json.dumps(history, indent=1, sort_keys=True))
     if not deals:
         print("No matching dupes in the feed today; website and channel left as they are.")
         return
-    SITE_DEALS.write_text(json.dumps({"updated": str(date.today()), "sample": False, "deals": deals}, indent=1))
+    data = {"updated": str(date.today()), "sample": False, "deals": deals}
+    SITE_DEALS.write_text(json.dumps(data, indent=1))
     (ROOT / "docs" / "dupes.json").write_text(json.dumps(dupes, indent=1))
+    site.build(data, dupes, all_deals)  # plain-HTML pages, llms.txt, sitemap and RSS feed
     fresh = deals if mode == "post" else [d for d in deals if d["new"] or d["dropped"]]
     print(f"New or cheaper than last time: {len(fresh)}")
     if fresh and os.environ.get("POST_TO_TELEGRAM", "1") == "1":
