@@ -1,0 +1,10 @@
+# UK Skincare Dupes
+
+> Skincare with the same active ingredient, compared by price per 100ml at UK shops every morning.
+> Prices are checked at UK shops every morning. Last updated 2026-12-18. Shop links are affiliate links.
+
+## Data
+- [Today's prices for everything we track (JSON)](https://ukskincaredupes.pages.dev/prices.json)
+- [Daily deals RSS feed](https://ukskincaredupes.pages.dev/feed.xml)
+
+## Today's deals

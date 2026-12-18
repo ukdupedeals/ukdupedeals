@@ -11,3 +11,13 @@ The six best UK price drops on fragrance dupes, every morning.
 Secrets needed (Settings → Secrets and variables → Actions): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `AWIN_FEED_URL`.
 
 All links are affiliate links and are labelled #ad.
+
+## More sites from the same engine
+
+`engine/engine.py` runs any niche set up in `niches/<id>/niche.json` (wording, colours, matching
+rules) and builds it into `sites/<id>/`, which `.github/workflows/niches.yml` publishes to
+Cloudflare Pages every morning. Current niches: `skincare` (same active ingredient, price per 100ml)
+and `bricks` (LEGO® sets matched by set number). Try one locally with a sample feed:
+`python engine/engine.py bricks site --feed my-sample.csv`.
+
+The plan and who does what: [PROJECT.md](PROJECT.md).

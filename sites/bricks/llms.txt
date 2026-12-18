@@ -1,0 +1,10 @@
+# UK Brick Deals
+
+> The biggest UK discounts on LEGO® sets, compared across shops every morning, with alerts when a set hits its lowest price.
+> Prices are checked at UK shops every morning. Last updated 2026-12-18. Shop links are affiliate links.
+
+## Data
+- [Today's prices for everything we track (JSON)](https://ukbrickdeals.pages.dev/prices.json)
+- [Daily deals RSS feed](https://ukbrickdeals.pages.dev/feed.xml)
+
+## Today's deals

@@ -1,0 +1,72 @@
+name: Niche sites
+
+on:
+  schedule:
+    - cron: "41 7 * * *"   # every morning, about 20 minutes after the fragrance bot
+  workflow_dispatch:
+    inputs:
+      niche:
+        description: "Which site"
+        default: all
+        type: choice
+        options: [all, skincare, bricks]
+      mode:
+        description: "site = update the website only, daily = also post price drops, post = post today's top deals, test = send a test message"
+        default: site
+        type: choice
+        options: [site, daily, post, test]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: niche-sites
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1   # one at a time, so their commits don't collide
+      matrix:
+        niche: ${{ fromJSON((github.event.inputs.niche && github.event.inputs.niche != 'all') && format('["{0}"]', github.event.inputs.niche) || '["skincare","bricks"]') }}
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find deals and build the site
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          AWIN_FEED_URL_SKINCARE: ${{ secrets.AWIN_FEED_URL_SKINCARE }}
+          TELEGRAM_CHAT_ID_SKINCARE: ${{ secrets.TELEGRAM_CHAT_ID_SKINCARE }}
+          AWIN_FEED_URL_BRICKS: ${{ secrets.AWIN_FEED_URL_BRICKS }}
+          TELEGRAM_CHAT_ID_BRICKS: ${{ secrets.TELEGRAM_CHAT_ID_BRICKS }}
+        run: python engine/engine.py ${{ matrix.niche }} ${{ github.event.inputs.mode || 'daily' }}
+
+      - name: Save prices and pages
+        run: |
+          git config user.name "deals-bot"
+          git config user.email "deals-bot@users.noreply.github.com"
+          git add niches sites
+          git diff --cached --quiet && exit 0
+          git commit -m "Update ${{ matrix.niche }} deals"
+          for i in 1 2 3 4; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+
+      - name: Publish to Cloudflare Pages
+        if: env.CF_TOKEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          project=$(python -c "import json;print(json.load(open('niches/${{ matrix.niche }}/niche.json'))['cloudflare_project'])")
+          npx --yes wrangler pages project create "$project" --production-branch=main 2>/dev/null || true
+          npx --yes wrangler pages deploy "sites/${{ matrix.niche }}" --project-name="$project" --branch=main --commit-dirty=true

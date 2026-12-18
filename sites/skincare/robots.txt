@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ukskincaredupes.pages.dev/sitemap.xml
