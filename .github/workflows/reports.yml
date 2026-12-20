@@ -1,0 +1,31 @@
+name: Collect problem reports
+
+# Every hour, turn messages sent to the Telegram bot into GitHub issues labelled "report".
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make sure the "report" label exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create report --color d73a4a --description "Problem sent in by a visitor" 2>/dev/null || true
+          gh label create ai-tried --color 0e8a16 --description "The AI fixer has looked at this" 2>/dev/null || true
+          gh label create needs-owner --color fbca04 --description "The AI fixer could not ship this safely" 2>/dev/null || true
+      - name: File new reports
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python bot/reports.py
