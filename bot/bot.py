@@ -116,6 +116,10 @@ def find_deals(rows, dupes, history):
             continue
         if not is_full_bottle(name):
             continue
+        # site shows £ prices: skip shops that price in euros or other currencies
+        cur = first(row, "currency").upper()
+        if cur and cur != "GBP":
+            continue
         for d in dupes:
             if (not any(m in name for m in d["match"]) or any(x in name for x in d.get("exclude", []))
                     or other_house(name, d["house"])):
