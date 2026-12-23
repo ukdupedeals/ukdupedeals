@@ -156,7 +156,7 @@ let out=tracked.map(x=>{const b=best(x);return b?`<a class="hit top" href="${esc
 if(!cat){res.innerHTML=out+`<div class="hit">Searching every shop…</div>`;loadCat().then(()=>{if(q.value.trim()===raw)find()});return}
 const hits=cat.filter(x=>has(x[0]+" "+x[4]+" "+x[2]));const shown=new Set(tracked.map(best).filter(Boolean).map(b=>b.l));const rest=hits.filter(x=>!shown.has(x[3]));
 out+=rest.slice(0,40).map(x=>`<a class="hit" href="${esc(x[3])}" target="_blank" rel="sponsored noopener"><span><b>${esc(x[0])}</b>${x[4]?` · like ${esc(x[4])}`:""}<small>${esc(shopName({shop:x[2]}))} · #ad</small></span><span>${gbp(x[1])}</span></a>`).join("");
-const n=rest.length;
+const n=rest.length+tracked.filter(x=>best(x)).length;
 res.innerHTML=(n||tracked.length)?`<p class="count">${n} product${n===1?"":"s"} found in our UK shops${n>40?", cheapest 40 shown":""}</p>`+out
 :`<div class="hit">Nothing in our UK shops matches “${esc(raw)}” yet. <a href="https://t.me/ukdupedeals">Ask us on Telegram</a> and we’ll look for a dupe.</div>`};
 q.addEventListener("input",find);q.addEventListener("focus",loadCat,{once:true});
