@@ -129,7 +129,6 @@ footer{color:#4a4238}footer b{color:var(--ink)}
 
 <section class="band hero" id="top"><div class="wrap">
 <div>
-<p class="date" id="today-date">Updated today</p>
 <h1 id="headline">Smell like £255.<br><em>Pay £24.99.</em></h1>
 <p class="lead">We search UK shops every morning for the cheapest genuine bottle of the six most-loved fragrance dupes, so you get the designer scent for a fraction of the price.</p>
 <div class="btns"><a class="btn" href="#today">See the top 6</a><a class="btn o" href="https://t.me/ukdupedeals">Get Telegram alerts</a></div>
@@ -216,7 +215,6 @@ document.getElementById("deals").innerHTML=deals.slice(1).map((x,i)=>`<article c
 <a class="btn o" ${link(x)}>View deal</a><span class="ad">${shop(x)} · #ad</span></div></article>`).join("");
 window.__deals=deals};
 const now=new Date();
-document.getElementById("today-date").textContent="Updated "+now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
 let dupes=[];
 fetch("dupes.json").then(r=>r.json()).then(d=>dupes=d).catch(()=>{}).finally(()=>
 fetch("deals.json",{cache:"no-store"}).then(r=>r.json()).then(show).catch(()=>{}));
