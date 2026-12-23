@@ -117,6 +117,31 @@ header.nav{background:var(--navbg)}.nav form{border-bottom-color:#b9aa90}.nav in
 .finder input{border-bottom-color:#b9aa90}.chips button{border-color:#b9aa90;color:var(--ink)}.hit{background:var(--panel)}
 .step{background:#fbf7f0}.cta .wrap{background:linear-gradient(135deg,#efe1c8,#f3ebde);border-color:var(--line)}
 footer{color:#4a4238}footer b{color:var(--ink)}
+
+/* Top six on the first screen */
+.top6 .wrap{display:block}.top6{padding:clamp(22px,3vw,40px) max(4vw,14px) clamp(26px,3vw,44px)}
+.top6 .intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 40px;margin-bottom:clamp(16px,2vw,26px)}
+.top6 h1{font-size:clamp(26px,3.2vw,44px);max-width:16em}
+.top6 .lead{margin:0!important;font-size:15px!important;max-width:24em!important}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.c6{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--tile);border:1px solid var(--line);padding:10px 10px 12px;transition:box-shadow .25s,border-color .25s}
+.c6:hover{border-color:var(--saff);box-shadow:0 14px 30px -20px rgba(60,40,10,.45)}
+.c6 .img{aspect-ratio:1/1;margin:0 0 8px;background:#fff}
+.c6 .img img{width:86%;height:86%}.c6 .img svg{width:46%}
+.c6 h3{font-size:15px;font-weight:500;line-height:1.25;letter-spacing:0}
+.c6 .size{font-size:10.5px;letter-spacing:.1em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p6{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:4px}
+.p6 b{font-size:19px;font-weight:600}.p6 span{font-size:12px;font-weight:600;color:var(--saff)}
+.go{margin-top:6px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--btn);color:var(--onbtn);padding:8px 4px}
+.c6 .ad{font-size:10px;margin-top:4px;text-align:center}
+.top6 .more{margin:14px 0 0;text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.top6 .more a{color:var(--saff);text-decoration:none}
+@media(max-width:1000px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){header.nav{padding:10px 14px}.nav .wrap{gap:6px}.logo{font-size:14px}.nav input,.nav form button{min-height:36px}
+.top6{padding:14px 10px 18px}.top6 .intro{margin-bottom:10px}.top6 h1{font-size:21px}.top6 .lead{display:none}
+.six{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.c6{padding:5px 5px 7px}.c6 .img{aspect-ratio:1/1;margin-bottom:5px}
+.c6 h3{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}.c6 .size{font-size:9px;letter-spacing:.06em}.lk{display:none}
+.p6{flex-direction:column;align-items:flex-start;gap:0;margin-top:2px}.p6 b{font-size:15px}.p6 span{font-size:10px}.go{display:none}.c6 .ad{display:none}.off{display:none}.rank{font-size:9px;top:4px;right:5px}.top6 .more{margin-top:10px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -127,13 +152,11 @@ footer{color:#4a4238}footer b{color:var(--ink)}
 <div class="links"><a href="#today">Top 6</a><a href="#finder">Dupe finder</a><a href="https://t.me/ukdupedeals">Telegram</a></div>
 </div></header>
 
-<section class="band hero" id="top"><div class="wrap">
-<div>
-<h1 id="headline">We find the cheapest dupes, <em>so you don’t have to.</em></h1>
-<p class="lead">We search UK shops every morning for the cheapest genuine bottle of the six most-loved fragrance dupes, so you get the designer scent for a fraction of the price.</p>
-<div class="btns"><a class="btn" href="#today">See the top 6</a><a class="btn o" href="https://t.me/ukdupedeals">Get Telegram alerts</a></div>
-</div>
-<div class="dotd" id="dotd"></div>
+<section class="hero top6" id="top"><div class="wrap">
+<div class="intro"><h1 id="headline">We find the cheapest dupes, <em>so you don’t have to.</em></h1>
+<p class="lead">Today’s six most-loved fragrance dupes, at their lowest price in UK shops. Checked every morning.</p></div>
+<div class="grid6" id="today"><div id="deals" class="six"></div></div>
+<p class="more"><a href="https://t.me/ukdupedeals">Get new deals free on Telegram →</a></p>
 </div></section>
 
 <div class="trust"><div class="wrap">
@@ -143,10 +166,7 @@ footer{color:#4a4238}footer b{color:var(--ink)}
 </div></div>
 
 <main>
-<section class="band" id="today"><div class="wrap">
-<div class="head"><div><h2>Five more <em>top dupes today</em></h2><p class="note">Sample deals for this preview. Live prices start once our UK shop partnerships are approved.</p></div><a class="btn o" href="https://t.me/ukdupedeals">See every deal on Telegram</a></div>
-<div class="grid" id="deals"></div>
-</div></section>
+
 
 <section class="band finder" id="finder"><div class="wrap">
 <div><h2>Love a designer scent? <em>Find its dupe.</em></h2><p>Type the perfume you love and see the closest affordable alternatives we track, with today's best price.</p></div>
@@ -199,19 +219,11 @@ const size=x=>{const n=x.name||"",m=n.match(/(\d{2,3})\s?ml/i),t=/eau de parfum|
 const show=data=>{
 const deals=data.deals||[];if(!deals.length)return;
 if(!data.sample)document.querySelectorAll(".note").forEach(n=>n.remove());
-const top=deals[0];
-document.getElementById("dotd").innerHTML=`<span class="tag">Most-loved dupe</span>${pic(top,0)}<div>
-<h3>${esc(title(top))}</h3><div class="size" >${size(top)}</div><div class="like">Inspired by ${esc(top.inspired_by)}</div>
-<div class="big">${gbp(top.price)}</div>
-<div class="cmp"><div class="row"><span>Designer</span><div class="bar"><i style="width:100%"></i></div><span>${gbp(top.designer_price)}</span></div>
-<div class="row"><span>This dupe</span><div class="bar d"><i style="width:${Math.max(3,Math.round(top.price/top.designer_price*100))}%"></i></div><span>${gbp(top.price)}</span></div></div>
-<a class="btn" ${link(top)}>View deal</a><div class="ad" >${shop(top)} · #ad${top.off_pct>0?` · ${top.off_pct}% off its usual price`:""}</div></div>`;
-document.getElementById("deals").innerHTML=deals.slice(1).map((x,i)=>`<article class="card">
-<div class="img">${pic(x,i+1)}${x.off_pct>0?`<span class="off">−${x.off_pct}%</span>`:""}<span class="rank">${i+2}</span></div>
-<div class="info"><h3>${esc(title(x))}</h3><div class="size">${size(x)}</div><div class="like">Inspired by <b>${esc(x.inspired_by)}</b></div>
-<div class="price">${gbp(x.price)}${x.was>x.price?`<s>${gbp(x.was)}</s>`:""}</div>
-<div class="save">${x.vs_designer_pct}% less than the designer</div>
-<a class="btn o" ${link(x)}>View deal</a><span class="ad">${shop(x)} · #ad</span></div></article>`).join("");
+document.getElementById("deals").innerHTML=deals.map((x,i)=>`<a class="c6" ${link(x)}>
+<div class="img">${pic(x,i)}${x.off_pct>0?`<span class="off">−${x.off_pct}%</span>`:""}<span class="rank">${i+1}</span></div>
+<h3>${esc(title(x))}</h3><div class="size">${size(x)}<span class="lk"> · like ${esc(x.inspired_by)}</span></div>
+<div class="p6"><b>${gbp(x.price)}</b><span>${x.vs_designer_pct}% less</span></div>
+<span class="go">View deal</span><span class="ad">${shop(x)} · #ad</span></a>`).join("");
 window.__deals=deals};
 const now=new Date();
 let dupes=[];
@@ -221,7 +233,7 @@ const q=document.getElementById("q"),res=document.getElementById("res");
 const find=()=>{const t=q.value.trim().toLowerCase();if(!t){res.innerHTML="";return}
 const hits=dupes.filter(x=>(x.inspired_by+" "+x.name+" "+x.house).toLowerCase().includes(t));
 const price=x=>{const d=(window.__deals||[]).find(y=>y.inspired_by===x.inspired_by&&y.house===x.house);return d?`today ${gbp(d.price)}`:`designer about ${gbp(x.designer_price)}`};
-res.innerHTML=hits.length?hits.map(x=>`<div class="hit"><span><b>${esc(x.name)}</b> by ${esc(x.house)} · like ${esc(x.inspired_by)}</span><span>${price(x)}</span></div>`).join(""):`<div class="hit">No dupes tracked for that yet. Try another name.</div>`};
+res.innerHTML=hits.length?hits.map(x=>`<div class="hit"><span><b>${esc(x.name)}</b> by ${esc(x.house)} · like ${esc(x.inspired_by)}</span><span>${price(x)}</span></div>`).join(""):`<div class="hit">We don’t track a dupe for “${esc(q.value.trim())}” yet. <a href="https://t.me/ukdupedeals">Ask us on Telegram</a> and we’ll look for one.</div>`};
 q.addEventListener("input",find);
 document.getElementById("chips").innerHTML=["Aventus","Baccarat Rouge","Sauvage","Erba Pura","Angels' Share"].map(c=>`<button type="button">${c}</button>`).join("");
 document.getElementById("chips").addEventListener("click",e=>{if(e.target.tagName==="BUTTON"){q.value=e.target.textContent;find()}});
