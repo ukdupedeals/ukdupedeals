@@ -129,6 +129,10 @@
   "name": "Amber Oud Gold",
   "inspired_by": "Xerjoff Erba Pura",
   "designer_price": 210,
-  "popularity": 10
+  "popularity": 10,
+  "exclude": [
+   "999",
+   "dubai"
+  ]
  }
 ]

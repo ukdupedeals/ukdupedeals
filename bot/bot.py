@@ -161,6 +161,19 @@ def find_deals(rows, dupes, history):
     return sorted(best.values(), key=lambda x: x["popularity"])[:TOP_N]
 
 
+# Houses known for dupes / inspired-by scents. Search only lists these (plus anything whose
+# description says "inspired by ..."), so genuine designer bottles at full price don't show up.
+DUPE_HOUSES = HOUSES + ("alhambra", "dumont", "milestone", "gulf orchid", "nabeel", "asdaaf", "orientica",
+                        "riiffs", "le falcone", "pendora", "zimaya", "camara", "fa paris", "ahmed al maghribi",
+                        "arabiyat", "my perfumes", "otoori", "surrati", "swiss arabian", "ajmal", "al rehab",
+                        "rayhaan", "jo milano", "dua fragrances", "alexandria fragrances", "zakat")
+DESIGNERS = ("tom ford", "xerjoff", "creed", "dior", "chanel", "kilian", "francis kurkdjian", "ysl", "saint laurent",
+             "armani", "versace", "paco rabanne", "rabanne", "jo malone", "parfums de marly", "initio", "byredo",
+             "le labo", "gucci", "prada", "valentino", "carolina herrera", "mugler", "lancome", "lancôme", "givenchy",
+             "hermes", "hermès", "burberry", "dolce", "viktor", "montale", "mancera", "amouage", "roja", "clive christian",
+             "nishane", "louis vuitton", "bvlgari", "guerlain", "narciso", "hugo boss", "calvin klein", "marc jacobs",
+             "tiziana terenzi", "kayali", "ariana grande", "sol de janeiro", "juliette has a gun", "baccarat", "maison margiela",
+             "diptyque", "jean paul gaultier", "lacoste", "issey miyake", "kenzo", "estee lauder", "estée lauder", "azzaro", "boucheron", "chloe", "chloé")
 INSPIRED = __import__("re").compile(r"(?:inspired by|similar to|alternative to|reminiscent of|dupe of|impression of)\s+([^.;:!?\n<]{3,60})", __import__("re").I)
 
 
@@ -181,6 +194,14 @@ def build_catalog(rows):
         text = " ".join(first(row, k) for k in ("description", "product_short_description", "specifications", "keywords"))
         m = INSPIRED.search(html.unescape(text))
         insp = m.group(1).strip(" ,-") if m else ""
+        hay = (name + " " + first(row, "brand_name")).lower()
+        dupe_house = any(h in hay for h in DUPE_HOUSES)
+        if not any(d in insp.lower() for d in DESIGNERS):
+            insp = ""  # only keep "inspired by" text that names a designer scent
+        if not insp and not dupe_house:
+            continue  # a designer original or something else, not a dupe
+        if not dupe_house and any(d in hay for d in DESIGNERS):
+            continue  # the designer's own product (e.g. a Tom Ford body spray), not a dupe
         shop = first(row, "merchant_name")
         key = (name.lower(), shop)
         if key not in best or price < best[key][1]:

@@ -5,10 +5,11 @@
 <title>UK Dupe Deals: today's best fragrance dupe deals</title>
 <meta name="description" content="The six best UK price drops on fragrance dupes, picked every morning. Find a cheaper alternative to your favourite designer perfume.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#1a1a1a;--soft:#555049;--gold:#8f6e2f;--gold2:#b8954a;--violet:#4b2a6b;--tile:#f6f3ee;--line:#e6e1d8}
+:root{color-scheme:only light;--bg:#fff;--ink:#1a1a1a;--soft:#555049;--gold:#8f6e2f;--gold2:#b8954a;--violet:#4b2a6b;--tile:#f6f3ee;--line:#e6e1d8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -147,11 +148,15 @@ const find=()=>{const raw=q.value.trim(),t=norm(raw);if(!t){res.innerHTML="";ret
 const words=t.split(/\s+/).filter(Boolean),has=txt=>{const n=norm(txt);return words.every(w=>n.includes(w))};
 const tracked=dupes.filter(x=>has(x.inspired_by+" "+x.name+" "+x.house));
 const price=x=>{const d=(window.__deals||[]).find(y=>y.inspired_by===x.inspired_by&&y.house===x.house);return d?`today ${gbp(d.price)}`:`designer about ${gbp(x.designer_price)}`};
-let out=tracked.map(x=>`<div class="hit top"><span><b>${esc(x.house)} ${esc(x.name)}</b> · like ${esc(x.inspired_by)}</span><span>${price(x)}</span></div>`).join("");
+const best=x=>{const d=(window.__deals||[]).find(y=>y.inspired_by===x.inspired_by&&y.house===x.house);if(d)return{p:d.price,l:d.link,s:shopName(d)};
+if(!cat)return null;const m=cat.filter(c=>{const n=norm(c[0]);return n.includes(norm(x.house).split(" ")[0])&&(x.match||[]).some(k=>n.includes(norm(k)))&&!(x.exclude||[]).some(k=>n.includes(norm(k)))}).sort((a,b)=>a[1]-b[1])[0];
+return m?{p:m[1],l:m[3],s:shopName({shop:m[2]})}:null};
+let out=tracked.map(x=>{const b=best(x);return b?`<a class="hit top" href="${esc(b.l)}" target="_blank" rel="sponsored noopener"><span><b>${esc(x.house)} ${esc(x.name)}</b> · like ${esc(x.inspired_by)}<small>${esc(b.s)} · #ad</small></span><span>${gbp(b.p)}</span></a>`
+:`<div class="hit top"><span><b>${esc(x.house)} ${esc(x.name)}</b> · like ${esc(x.inspired_by)}<small>Not in stock at our shops today</small></span><span></span></div>`}).join("");
 if(!cat){res.innerHTML=out+`<div class="hit">Searching every shop…</div>`;loadCat().then(()=>{if(q.value.trim()===raw)find()});return}
-const hits=cat.filter(x=>has(x[0]+" "+x[4]+" "+x[2]));
-out+=hits.slice(0,40).map(x=>`<a class="hit" href="${esc(x[3])}" target="_blank" rel="sponsored noopener"><span><b>${esc(x[0])}</b>${x[4]?` · like ${esc(x[4])}`:""}<small>${esc(shopName({shop:x[2]}))} · #ad</small></span><span>${gbp(x[1])}</span></a>`).join("");
-const n=hits.length;
+const hits=cat.filter(x=>has(x[0]+" "+x[4]+" "+x[2]));const shown=new Set(tracked.map(best).filter(Boolean).map(b=>b.l));const rest=hits.filter(x=>!shown.has(x[3]));
+out+=rest.slice(0,40).map(x=>`<a class="hit" href="${esc(x[3])}" target="_blank" rel="sponsored noopener"><span><b>${esc(x[0])}</b>${x[4]?` · like ${esc(x[4])}`:""}<small>${esc(shopName({shop:x[2]}))} · #ad</small></span><span>${gbp(x[1])}</span></a>`).join("");
+const n=rest.length;
 res.innerHTML=(n||tracked.length)?`<p class="count">${n} product${n===1?"":"s"} found in our UK shops${n>40?", cheapest 40 shown":""}</p>`+out
 :`<div class="hit">Nothing in our UK shops matches “${esc(raw)}” yet. <a href="https://t.me/ukdupedeals">Ask us on Telegram</a> and we’ll look for a dupe.</div>`};
 q.addEventListener("input",find);q.addEventListener("focus",loadCat,{once:true});
