@@ -33,7 +33,7 @@
    "shop": "Paco Perfumerias",
    "link": "https://www.awin1.com/pclick.php?p=42485718326&a=3190581&m=21605",
    "image": "https://www.pacoperfumerias.co.uk/media/catalog/product/c/l/club_de_nuit_intense_man_pure_parfum_150ml_bottle_1.png",
-   "new": true,
+   "new": false,
    "dropped": false
   },
   {
@@ -54,20 +54,20 @@
    "dropped": false
   },
   {
-   "id": "46982478759",
+   "id": "43494950493",
    "popularity": 4,
-   "name": "Lattafa Yara Elixir 100ml EDP",
+   "name": "Yara Eau De Parfum 100ml by Lattafa",
    "house": "Lattafa",
    "inspired_by": "Sweet gourmand florals",
    "designer_price": 95,
-   "price": 22.95,
-   "was": 22.95,
+   "price": 22.99,
+   "was": 22.99,
    "off_pct": 0,
    "vs_designer_pct": 76,
-   "shop": "Scentsational",
-   "link": "https://www.awin1.com/pclick.php?p=46982478759&a=3190581&m=22373",
-   "image": "https://www.scentsational.com/images/products/1768923163-36953300.jpg",
-   "new": true,
+   "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
+   "link": "https://www.awin1.com/pclick.php?p=43494950493&a=3190581&m=123248",
+   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/products/yarabottle100mlmain.jpg?v=1725593367",
+   "new": false,
    "dropped": false
   },
   {
@@ -88,20 +88,20 @@
    "dropped": false
   },
   {
-   "id": "46145470584",
+   "id": "47050791557",
    "popularity": 7,
-   "name": "Rasasi Hawas Women Eclat 100ml EDP",
+   "name": "Rasasi Hawas Men 100ml EDP",
    "house": "Rasasi",
    "inspired_by": "Invictus Aqua",
    "designer_price": 85,
-   "price": 22.95,
-   "was": 22.95,
+   "price": 24.0,
+   "was": 24.0,
    "off_pct": 0,
-   "vs_designer_pct": 73,
+   "vs_designer_pct": 72,
    "shop": "Scentsational",
-   "link": "https://www.awin1.com/pclick.php?p=46145470584&a=3190581&m=22373",
-   "image": "https://www.scentsational.com/images/products/1768814220-43099200.png",
-   "new": true,
+   "link": "https://www.awin1.com/pclick.php?p=47050791557&a=3190581&m=22373",
+   "image": "https://www.scentsational.com/images/products/1768814663-92677000.png",
+   "new": false,
    "dropped": false
   }
  ]
