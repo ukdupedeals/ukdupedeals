@@ -8,210 +8,108 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f3f1ec;--soft:#d2cfc8;--oud:#0a0a0a;--panel:#121212;--saff:#d9b97a;--gold2:#e4cc95;--silver:#e2e2e6;--card:#121212;--line:#262420}
+:root{color-scheme:light;--bg:#fff;--ink:#1a1a1a;--soft:#555049;--gold:#8f6e2f;--gold2:#b8954a;--violet:#4b2a6b;--tile:#f6f3ee;--line:#e6e1d8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Jost",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Jost",system-ui,sans-serif;font-weight:400;line-height:1.1;letter-spacing:.01em;margin:0}
-h1{font-size:clamp(36px,4.6vw,60px);text-wrap:balance}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:20px;font-weight:500;letter-spacing:.02em}
-em{font-style:normal;color:var(--saff)}
-b{font-weight:500}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;line-height:1.15}
+h2{font-size:clamp(22px,2.6vw,30px);text-transform:uppercase;letter-spacing:.06em;text-align:center}
 a{color:inherit}
-.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,18px)}
-.wrap{max-width:1200px;margin:0 auto}
-.tick{display:none}
-.kick,.date{font-size:13px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--saff);margin:0 0 22px}
-header.nav{background:rgba(10,10,10,.92);backdrop-filter:blur(8px);color:var(--ink);padding:16px max(5vw,18px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px}
-.logo{font-size:16px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-.logo i{color:var(--saff);font-style:normal}
-.nav form{flex:1 1 260px;display:flex;border-bottom:1px solid #3a3730}
-.nav input{flex:1;font:inherit;font-size:15px;min-height:42px;padding:0 4px;border:0;background:transparent;color:var(--ink)}
-.nav input::placeholder{color:#a19d95}
-.nav form button{min-height:42px;padding:0 6px;border:0;background:transparent;color:var(--saff);font:inherit;font-size:12px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
-.nav .links{display:flex;gap:30px;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
-.nav .links a{text-decoration:none;padding:10px 0;color:var(--silver)}
-.nav .links a:hover{color:var(--saff)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 34px;border-radius:0;background:var(--saff);color:#0a0a0a;font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border:1px solid var(--saff);cursor:pointer;transition:background .25s,color .25s}
-.btn:hover{background:var(--gold2);border-color:var(--gold2)}
-.btn.o{background:transparent;color:var(--ink);border-color:#8a8475}
-.btn.o:hover{border-color:var(--saff);color:var(--saff)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(--saff);outline-offset:4px}
-.hero{background:radial-gradient(90% 70% at 85% 10%,#1d1a13 0%,#0a0a0a 60%);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
-.hero p.lead{font-size:18px;max-width:28em;color:var(--soft);margin:26px 0 34px}
-.btns{display:flex;flex-wrap:wrap;gap:14px}
-.dotd{background:var(--panel);border:1px solid var(--line);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:center;position:relative}
-.dotd::before{content:"";position:absolute;inset:10px;border:1px solid #2a2720;pointer-events:none}
-.dotd .tag{position:absolute;top:-11px;left:28px;background:var(--bg);color:var(--saff);font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase;padding:2px 12px}
-.dotd svg{width:100%;height:auto}
-.dotd h3{font-size:clamp(24px,2.4vw,30px);font-weight:500}
-.dotd .size{color:var(--saff)!important}
-.dotd .like{color:var(--soft);margin:8px 0 16px;font-size:15px}
-.dotd .big{font-weight:400;font-size:clamp(40px,4vw,54px);color:var(--ink);line-height:1}
-.cmp{display:grid;gap:10px;margin:22px 0;font-size:14px;letter-spacing:.04em;color:var(--soft)}
-.cmp .row{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.4em;gap:12px;align-items:center}
-.cmp .bar{height:2px;background:#2a2824}
-.cmp .bar i{display:block;height:100%;background:var(--silver)}
-.cmp .bar.d i{background:var(--saff)}
-.cmp span:last-child{text-align:right;color:var(--ink)}
-.dotd .btn{width:100%}
-.dotd .ad{color:#b5b1a8!important}
-.trust{border-bottom:1px solid var(--line);padding:22px max(5vw,18px)}
-.trust .wrap{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px 32px;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--silver)}
-.trust span{display:flex;align-items:center;gap:12px}
-.trust svg{width:20px;height:20px;flex:none;color:var(--saff);stroke-width:1.3}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 24px}
-.note{font-size:13px;color:var(--soft);margin:6px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:36px 24px;margin-top:44px}
-.card{display:flex;flex-direction:column;gap:4px}.info{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
-.size{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--saff)}
-.img{position:relative;aspect-ratio:4/5;background:#f4f2ee;display:grid;place-items:center;margin-bottom:16px;overflow:hidden}
-.img svg{width:58%;height:auto}.img img{width:82%;height:82%;object-fit:contain;transition:transform .5s}.card:hover .img img{transform:scale(1.04)}
-.dotd img{width:100%;aspect-ratio:4/5;max-height:340px;object-fit:contain;background:#f4f2ee;padding:18px}
-.off{position:absolute;top:12px;left:12px;background:#0a0a0a;color:var(--saff);font-weight:600;font-size:12px;letter-spacing:.14em;padding:4px 10px}
-.rank{position:absolute;top:10px;right:12px;font-size:12px;font-weight:600;letter-spacing:.2em;color:#6b5a32}
-.rank::before{content:"No. "}
-.card .like{color:var(--soft);font-size:15px}
-.card .like b{color:var(--ink);font-weight:500}
-.price{font-size:23px;font-weight:500;margin-top:6px}
-.price s{font-size:14px;color:var(--soft);margin-left:8px}
-.save{font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--saff);margin-bottom:16px}
-.card .btn{margin-top:auto;min-height:44px;padding:0 18px}
-.ad{font-size:12px;letter-spacing:.08em;color:#b5b1a8;text-align:center;margin-top:8px}
-@media(max-width:600px){.grid{grid-template-columns:1fr;gap:22px}.card{flex-direction:row;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}.card .img{flex:0 0 112px;margin:0;align-self:flex-start}.card .img img{width:88%;height:88%}.rank{font-size:10px;top:6px;right:6px}.off{font-size:10px;top:6px;left:6px;padding:2px 6px}.card h3{font-size:18px}.save{margin-bottom:10px}.card .btn{min-height:42px}.ad{text-align:left}}
-.finder{background:var(--panel);border-block:1px solid var(--line)}
-.finder .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
-.finder p{color:var(--soft)}
-.finder label{display:block;font-size:13px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--saff);margin-bottom:10px}
-.finder input{width:100%;font:inherit;font-size:18px;min-height:56px;padding:0 4px;border:0;border-bottom:1px solid #3a3730;background:transparent;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.chips button{min-height:40px;padding:0 16px;border:1px solid #6b665a;background:transparent;color:var(--silver);font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
-.chips button:hover{border-color:var(--saff);color:var(--saff)}
-#res{display:grid;gap:1px;margin-top:20px;background:var(--line)}
-.hit{background:var(--panel);padding:16px 4px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
-.hit b{color:var(--ink);font-weight:400}
-.hit span:last-child{color:var(--saff)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;margin-top:40px;background:var(--line);border:1px solid var(--line)}
-.step{background:var(--bg);padding:34px 28px}
-.step svg{width:32px;height:32px;margin-bottom:18px;stroke-width:1.4}
-.step p{color:var(--soft);margin:10px 0 0}
-.cta .wrap{border:1px solid #3a3326;background:radial-gradient(80% 120% at 100% 0%,#1d1a13,#0f0f0f);padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
-.cta p{margin:12px 0 0;max-width:34em;color:var(--soft)}
-footer{font-size:14px;color:#c2beb5;border-top:1px solid var(--line)}
-footer p{margin:8px 0;max-width:64em}
-footer b{color:var(--silver)}
-@media(max-width:860px){.hero .wrap,.finder .wrap{grid-template-columns:minmax(0,1fr)}.nav .links{display:none}}
-@media(max-width:480px){.dotd{grid-template-columns:minmax(0,1fr)}.dotd img{max-height:260px}.dotd svg{max-width:180px;margin:8px auto 0}header.nav{position:static}}
-
-/* Cream & Champagne */
-:root{color-scheme:light;--bg:#f6f1e9;--ink:#1f1a14;--soft:#4a4238;--panel:#efe7da;--saff:#7a5a26;--silver:#3d362e;--line:#dccfb9;--tile:#fffdf9;--navbg:rgba(246,241,233,.95);--btn:#241f19;--btnh:#4a4136;--onbtn:#f8f3ea}
-.hero{background:radial-gradient(80% 70% at 85% 10%,#efe1c8,#f6f1e9 60%);border-bottom-color:var(--line)}
-header.nav{background:var(--navbg)}.nav form{border-bottom-color:#b9aa90}.nav input::placeholder{color:#7a6f62}.nav .links a{color:var(--ink)}
-.btn{background:var(--btn);border-color:var(--btn);color:var(--onbtn)}.btn:hover{background:var(--btnh);border-color:var(--btnh)}
-.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.o:hover{color:var(--saff);border-color:var(--saff)}
-.dotd{background:#fbf7f0;box-shadow:0 24px 50px -32px rgba(60,40,10,.35)}.dotd::before{border-color:var(--line)}.dotd .tag{background:var(--bg)}
-.cmp .bar{background:var(--line)}.cmp .bar i{background:#8f8678}
-.off{background:var(--ink);color:#f8f3ea}.rank{color:#7a5a26}.ad,.dotd .ad{color:#5e5549!important}
-.img,.dotd img{background:var(--tile)}.trust .wrap{color:var(--ink)}.trust svg{color:var(--saff)}
-.finder input{border-bottom-color:#b9aa90}.chips button{border-color:#b9aa90;color:var(--ink)}.hit{background:var(--panel)}
-.step{background:#fbf7f0}.cta .wrap{background:linear-gradient(135deg,#efe1c8,#f3ebde);border-color:var(--line)}
-footer{color:#4a4238}footer b{color:var(--ink)}
-
-/* Top six on the first screen */
-.top6 .wrap{display:block}.top6{padding:clamp(22px,3vw,40px) max(4vw,14px) clamp(26px,3vw,44px)}
-.top6 .intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 40px;margin-bottom:clamp(16px,2vw,26px)}
-.top6 h1{font-size:clamp(26px,3.2vw,44px);max-width:16em}
-.top6 .lead{margin:0!important;font-size:15px!important;max-width:24em!important}
-.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.c6{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--tile);border:1px solid var(--line);padding:10px 10px 12px;transition:box-shadow .25s,border-color .25s}
-.c6:hover{border-color:var(--saff);box-shadow:0 14px 30px -20px rgba(60,40,10,.45)}
-.c6 .img{aspect-ratio:1/1;margin:0 0 8px;background:#fff}
-.c6 .img img{width:86%;height:86%}.c6 .img svg{width:46%}
-.c6 h3{font-size:15px;font-weight:500;line-height:1.25;letter-spacing:0}
-.c6 .size{font-size:10.5px;letter-spacing:.1em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p6{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:4px}
-.p6 b{font-size:19px;font-weight:600}.p6 span{font-size:12px;font-weight:600;color:var(--saff)}
-.go{margin-top:6px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--btn);color:var(--onbtn);padding:8px 4px}
-.c6 .ad{font-size:10px;margin-top:4px;text-align:center}
-.top6 .more{margin:14px 0 0;text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
-.top6 .more a{color:var(--saff);text-decoration:none}
-@media(max-width:1000px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){header.nav{padding:10px 14px}.nav .wrap{gap:6px}.logo{font-size:14px}.nav input,.nav form button{min-height:36px}
-.top6{padding:14px 10px 18px}.top6 .intro{margin-bottom:10px}.top6 h1{font-size:21px}.top6 .lead{display:none}
-.six{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.c6{padding:5px 5px 7px}.c6 .img{aspect-ratio:1/1;margin-bottom:5px}
-.c6 h3{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}.c6 .size{font-size:9px;letter-spacing:.06em}.lk{display:none}
-.p6{flex-direction:column;align-items:flex-start;gap:0;margin-top:2px}.p6 b{font-size:15px}.p6 span{font-size:10px}.go{display:none}.c6 .ad{display:none}.off{display:none}.rank{font-size:9px;top:4px;right:5px}.top6 .more{margin-top:10px;font-size:11px}}
-
-.hit{text-decoration:none;color:var(--ink);align-items:center}.hit small{display:block;font-size:12px;color:var(--soft);margin-top:2px}.hit.top{border-left:2px solid var(--saff);padding-left:10px}
-a.hit:hover b{color:var(--saff)}.count{font-size:13px;letter-spacing:.08em;color:var(--soft);margin:0;padding:10px 4px;background:var(--panel)}
-#res{max-height:70vh;overflow:auto}
-
-/* line the six boxes up: every box shares the same rows */
-.six{align-items:stretch}
-.c6{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:3px;align-content:start}
-.c6 .size{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
-.c6 .go,.c6 .ad{align-self:end}
-.hit>span:first-child{flex:1 1 16em}.hit>span:last-child{flex:none;white-space:nowrap}
-@media(max-width:600px){.c6 h3{display:block;-webkit-line-clamp:none;min-height:0;overflow:visible}.c6{row-gap:2px}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,14px)}
+.bar{background:var(--violet);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding-block:12px}
+.nav .links{display:flex;gap:26px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.nav .links a{text-decoration:none}.nav .links a:hover{color:var(--gold)}
+.logo{text-align:center;text-decoration:none;color:var(--gold);line-height:1}
+.logo b{display:block;font-size:24px;font-weight:500;letter-spacing:.22em}.logo small{display:block;font-size:9px;letter-spacing:.42em;color:var(--soft);margin-top:5px}
+#sf{justify-self:end;display:flex;align-items:center;border-bottom:1px solid var(--line);max-width:260px;width:100%}
+#sq{flex:1;border:0;background:transparent;font:inherit;font-size:14px;padding:6px 2px;color:var(--ink)}
+#sf button{border:0;background:none;padding:6px;cursor:pointer;color:var(--ink)}#sf svg{width:18px;height:18px;display:block}
+.banner{position:relative;height:clamp(110px,13vw,170px);background:url(img/hero.webp) center 60%/cover;display:grid;place-items:center;text-align:center}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,252,246,.86),rgba(255,252,246,.55) 50%,rgba(255,252,246,.1))}
+.banner div{position:relative;z-index:1;padding:0 14px}
+.banner h1{font-size:clamp(20px,3vw,38px);text-transform:uppercase;letter-spacing:.06em}
+.banner p{margin:6px 0 0;font-size:clamp(13px,1.4vw,16px);color:var(--soft)}
+.top6{padding:clamp(14px,1.8vw,24px) 0 clamp(26px,3vw,44px)}
+.top6 .sub{text-align:center;color:var(--soft);margin:6px 0 clamp(14px,2vw,24px);font-size:15px}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.c6{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:3px;text-decoration:none;color:var(--ink);text-align:center}
+.c6 .img{position:relative;aspect-ratio:1/1;background:var(--tile);display:grid;place-items:center;margin-bottom:8px;overflow:hidden}
+.c6 .img img{width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s}.c6:hover .img img{transform:scale(1.05)}
+.c6 .img svg{width:44%}
+.rank{position:absolute;top:8px;left:10px;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:600}.rank::before{content:"No. "}
+.off{position:absolute;top:8px;right:8px;background:var(--violet);color:#fff;font-size:11px;font-weight:600;padding:2px 8px}
+.c6 h3{font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;line-height:1.3}
+.c6 .size{font-size:12px;color:var(--soft);line-height:1.4}
+.p6{display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:2px}.p6 b{font-size:18px;font-weight:600}.p6 span{font-size:12px;color:var(--gold);font-weight:600}
+.go{align-self:end;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--ink);justify-self:center;padding-bottom:2px}
+.c6:hover .go{color:var(--gold);border-color:var(--gold)}
+.c6 .ad{font-size:11px;color:var(--soft)}
+.more{text-align:center;margin:22px 0 0}
+.btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:14px 30px;border:0;cursor:pointer}
+.btn:hover{background:#7a5d26}
+.tiles{padding:clamp(34px,5vw,70px) 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tile{text-decoration:none;color:var(--ink)}.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tile span{display:block;margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;background:var(--tile)}
+.feature img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
+.feature .txt{padding:clamp(28px,5vw,72px);text-align:center}
+.feature h2{margin-bottom:12px}.feature p{color:var(--soft);margin:0 auto 20px;max-width:30em}
+.feature.rev img{order:2}
+.finder input{width:100%;font:inherit;font-size:17px;padding:12px 4px;border:0;border-bottom:1px solid #b9ad97;background:transparent;color:var(--ink);text-align:center}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chips button{font:inherit;font-size:13px;background:#fff;border:1px solid var(--line);padding:7px 14px;cursor:pointer;color:var(--ink)}.chips button:hover{border-color:var(--gold);color:var(--gold)}
+#res{display:grid;gap:1px;margin-top:16px;text-align:left;max-height:60vh;overflow:auto;background:var(--line)}
+.hit{background:#fff;padding:12px 10px;display:flex;justify-content:space-between;gap:12px;text-decoration:none;color:var(--ink);align-items:center}
+.hit>span:first-child{flex:1}.hit>span:last-child{flex:none;font-weight:600;color:var(--gold)}.hit small{display:block;font-size:12px;color:var(--soft)}.hit.top{border-left:2px solid var(--gold)}
+.count{margin:0;padding:8px 10px;font-size:13px;color:var(--soft);background:var(--tile)}
+.steps{display:grid;gap:14px;text-align:left;max-width:26em;margin:0 auto}.steps p{margin:0;color:var(--soft)}.steps b{color:var(--ink);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;display:block}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--soft)}footer p{margin:6px 0;max-width:64em}footer b{color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:1000px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}.nav .links{display:none}.nav .wrap{grid-template-columns:auto 1fr}.logo{text-align:left}#sf{max-width:200px}}
+@media(max-width:760px){.feature{grid-template-columns:1fr}.feature.rev img{order:0}.feature img{min-height:0;aspect-ratio:16/10}.row{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tile{scroll-snap-align:start}}
+@media(max-width:600px){.bar{font-size:10px;letter-spacing:.1em;padding:5px}.nav .wrap{padding-block:8px}.logo b{font-size:17px;letter-spacing:.18em}.logo small{font-size:7px}#sf{max-width:150px}#sq{font-size:13px}
+.banner{height:96px}.banner p{display:none}.top6{padding-top:12px}.top6 .sub{display:none}.top6 h2{font-size:17px;margin-bottom:10px}
+.six{gap:8px 6px}.c6 h3{font-size:11.5px;letter-spacing:.03em}.c6 .size{font-size:10px}.lk{display:none}.p6{flex-direction:column;gap:0;align-items:center}.p6 b{font-size:15px}.p6 span{font-size:10px}.go,.c6 .ad,.off{display:none}.rank{font-size:9px;top:4px;left:5px}.c6 .img{margin-bottom:4px}.more{margin-top:14px}.btn{padding:12px 20px;font-size:12px}}
 </style>
 </head>
 <body>
-<div class="tick" aria-hidden="true"><div><span>The 6 most-loved dupes</span><span>Cheapest genuine bottle, checked daily</span><span>Free alerts on Telegram</span><span>Every link labelled #ad</span><span>The 6 most-loved dupes</span><span>Cheapest genuine bottle, checked daily</span><span>Free alerts on Telegram</span><span>Every link labelled #ad</span></div></div>
+<div class="bar">Today’s six best dupe deals · Checked every morning</div>
 <header class="nav"><div class="wrap">
-<a class="logo" href="#top">UK Dupe <i>Deals</i></a>
-<form id="sf" role="search"><input id="sq" type="search" placeholder="Find a dupe for… e.g. Aventus" aria-label="Find a dupe"><button type="submit">Find</button></form>
-<div class="links"><a href="#today">Top 6</a><a href="#finder">Dupe finder</a><a href="https://t.me/ukdupedeals">Telegram</a></div>
+<nav class="links"><a href="#today">Top six</a><a href="#finder">Find a dupe</a><a href="#how">How it works</a></nav>
+<a class="logo" href="#top"><b>UK DUPE DEALS</b><small>THE DUPE EDIT</small></a>
+<form id="sf" role="search"><input id="sq" type="search" placeholder="Search e.g. Tom Ford" aria-label="Search every shop"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
 </div></header>
-
-<section class="hero top6" id="top"><div class="wrap">
-<div class="intro"><h1 id="headline">We find the cheapest dupes, <em>so you don’t have to.</em></h1>
-<p class="lead">Today’s six most-loved fragrance dupes, at their lowest price in UK shops. Checked every morning.</p></div>
-<div class="grid6" id="today"><div id="deals" class="six"></div></div>
-<p class="more"><a href="https://t.me/ukdupedeals">Get new deals free on Telegram →</a></p>
-</div></section>
-
-<div class="trust"><div class="wrap">
-<span><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="13" r="10"/><path d="M13 7v6l4 3"/></svg>Updated every morning</span>
-<span><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h18l-2 13H6z"/><path d="M9 9a4 4 0 0 1 8 0"/></svg>UK shops only</span>
-<span><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l20-8-4 19-7-6-3 4v-6l10-8"/></svg>Free Telegram alerts</span>
-</div></div>
-
+<section class="banner" id="top"><div><h1>We find the cheapest dupes</h1><p>so you don’t have to</p></div></section>
 <main>
-
-
-<section class="band finder" id="finder"><div class="wrap">
-<div><h2>Love a designer scent? <em>Find its dupe.</em></h2><p>Type the perfume you love and see the closest affordable alternatives we track, with today's best price.</p></div>
-<div>
-<label for="q">Designer fragrance</label>
-<input id="q" type="search" placeholder="e.g. Baccarat Rouge, Sauvage, Black Opium" autocomplete="off">
-<div class="chips" id="chips"></div>
-<div id="res" aria-live="polite"></div>
-</div>
+<section class="top6" id="today"><div class="wrap">
+<h2>Today’s Top Six</h2>
+<p class="sub">The most-loved fragrance dupes at their lowest UK price today.</p>
+<div id="deals" class="six"></div>
+<p class="more"><a class="btn" href="https://t.me/ukdupedeals">Get free deal alerts</a></p>
 </div></section>
-
-<section class="band" id="how"><div class="wrap">
-<h2>How it <em>works</em></h2>
-<div class="steps">
-<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saff)" stroke-width="2.4"><circle cx="17" cy="17" r="11"/><path d="M25 25l10 10"/></svg><h3>We compare the shops</h3><p>Every morning our bot checks the prices of genuine bottles at the UK shops we work with and keeps the cheapest.</p></div>
-<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saff)" stroke-width="2.4"><path d="M20 4l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></svg><h3>We rank the favourites</h3><p>The six most popular fragrance dupes, most-loved first, each linked to its cheapest price today.</p></div>
-<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saff)" stroke-width="2.4"><path d="M4 19l32-13-6 28-10-7-5 7v-10l12-10"/></svg><h3>You get the alert</h3><p>New deals go straight to our Telegram channel, often before they sell out.</p></div>
-</div>
-</div></section>
-
-<section class="band cta"><div class="wrap">
-<div><h2>Never miss a <em>price drop</em></h2><p>Join the free Telegram channel for deals the moment they happen, not just the daily six.</p></div>
-<a class="btn" href="https://t.me/ukdupedeals">Join t.me/ukdupedeals</a>
-</div></section>
+<section class="tiles"><div class="wrap">
+<h2>Discover</h2>
+<div class="row">
+<a class="tile" href="#finder"><img src="img/finder.webp" alt="" loading="lazy"><span>Find your dupe</span></a>
+<a class="tile" href="#how"><img src="img/how.webp" alt="" loading="lazy"><span>How we pick</span></a>
+<a class="tile" href="https://t.me/ukdupedeals"><img src="img/tele.webp" alt="" loading="lazy"><span>Free alerts</span></a>
+</div></div></section>
+<section class="feature finder" id="finder"><img src="img/finder.webp" alt="" loading="lazy">
+<div class="txt"><h2>Find your dupe</h2><p>Type the designer scent you love. We search every product in our UK shops for the closest affordable match.</p>
+<label for="q" class="vh" style="position:absolute;left:-9999px">Designer fragrance</label>
+<input id="q" type="search" placeholder="e.g. Baccarat Rouge, Sauvage, Tom Ford" autocomplete="off">
+<div class="chips" id="chips"></div><div id="res" aria-live="polite"></div></div></section>
+<section class="feature rev" id="how"><img src="img/notes.webp" alt="" loading="lazy">
+<div class="txt"><h2>How it works</h2>
+<div class="steps"><p><b>We compare the shops</b>Every morning our bot checks genuine bottles at the UK shops we work with.</p>
+<p><b>We pick the favourites</b>The six most-loved dupes, each at its cheapest price today.</p>
+<p><b>You get the alert</b>New deals go straight to our free Telegram channel.</p></div></div></section>
+<section class="feature"><img src="img/tele.webp" alt="" loading="lazy">
+<div class="txt"><h2>Never miss a price drop</h2><p>Join the free Telegram channel for every deal the moment it happens.</p><a class="btn" href="https://t.me/ukdupedeals">Join on Telegram</a></div></section>
 </main>
-
-<footer class="band"><div class="wrap">
-<p><b>Ad disclosure:</b> links on this site are affiliate links (#ad). If you buy through them we may earn a small commission, at no extra cost to you.</p>
-<p>Dupes are independent fragrances often compared to designer scents. They are not made by, or connected with, the designer brands named. Prices change often, so check the shop's price before you buy.</p>
-<p><b>Spotted a problem?</b> <a href="https://t.me/ukdealdrops_bot?start=report">Tell our AI helper on Telegram</a>. It looks into every report and fixes most problems automatically, usually within a few hours.</p>
-<p>© UK Dupe Deals</p>
-</div></footer>
-
 <script>
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -262,5 +160,11 @@ document.getElementById("chips").addEventListener("click",e=>{if(e.target.tagNam
 document.getElementById("sf").addEventListener("submit",e=>{e.preventDefault();q.value=document.getElementById("sq").value;find();document.getElementById("finder").scrollIntoView()});
 }
 </script>
+<footer><div class="wrap">
+<p><b>Ad disclosure:</b> links on this site are affiliate links (#ad). If you buy through them we may earn a small commission, at no extra cost to you.</p>
+<p>Dupes are independent fragrances often compared to designer scents. They are not made by, or connected with, the designer brands named. Prices change often, so check the shop's price before you buy.</p>
+<p><b>Spotted a problem?</b> <a href="https://t.me/ukdealdrops_bot?start=report">Tell our AI helper on Telegram</a>. It looks into every report and fixes most problems automatically, usually within a few hours.</p>
+<p>© UK Dupe Deals</p>
+</div></footer>
 </body>
 </html>
