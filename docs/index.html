@@ -142,6 +142,18 @@ footer{color:#4a4238}footer b{color:var(--ink)}
 .six{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.c6{padding:5px 5px 7px}.c6 .img{aspect-ratio:1/1;margin-bottom:5px}
 .c6 h3{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}.c6 .size{font-size:9px;letter-spacing:.06em}.lk{display:none}
 .p6{flex-direction:column;align-items:flex-start;gap:0;margin-top:2px}.p6 b{font-size:15px}.p6 span{font-size:10px}.go{display:none}.c6 .ad{display:none}.off{display:none}.rank{font-size:9px;top:4px;right:5px}.top6 .more{margin-top:10px;font-size:11px}}
+
+.hit{text-decoration:none;color:var(--ink);align-items:center}.hit small{display:block;font-size:12px;color:var(--soft);margin-top:2px}.hit.top{border-left:2px solid var(--saff);padding-left:10px}
+a.hit:hover b{color:var(--saff)}.count{font-size:13px;letter-spacing:.08em;color:var(--soft);margin:0;padding:10px 4px;background:var(--panel)}
+#res{max-height:70vh;overflow:auto}
+
+/* line the six boxes up: every box shares the same rows */
+.six{align-items:stretch}
+.c6{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:3px;align-content:start}
+.c6 .size{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+.c6 .go,.c6 .ad{align-self:end}
+.hit>span:first-child{flex:1 1 16em}.hit>span:last-child{flex:none;white-space:nowrap}
+@media(max-width:600px){.c6 h3{display:block;-webkit-line-clamp:none;min-height:0;overflow:visible}.c6{row-gap:2px}}
 </style>
 </head>
 <body>
@@ -230,11 +242,21 @@ let dupes=[];
 fetch("dupes.json").then(r=>r.json()).then(d=>dupes=d).catch(()=>{}).finally(()=>
 fetch("deals.json",{cache:"no-store"}).then(r=>r.json()).then(show).catch(()=>{}));
 const q=document.getElementById("q"),res=document.getElementById("res");
-const find=()=>{const t=q.value.trim().toLowerCase();if(!t){res.innerHTML="";return}
-const hits=dupes.filter(x=>(x.inspired_by+" "+x.name+" "+x.house).toLowerCase().includes(t));
+let cat=null,catP=null;
+const loadCat=()=>catP||(catP=fetch("catalog.json",{cache:"no-store"}).then(r=>r.json()).then(d=>cat=d.items||[]).catch(()=>cat=[]));
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"");
+const find=()=>{const raw=q.value.trim(),t=norm(raw);if(!t){res.innerHTML="";return}
+const words=t.split(/\s+/).filter(Boolean),has=txt=>{const n=norm(txt);return words.every(w=>n.includes(w))};
+const tracked=dupes.filter(x=>has(x.inspired_by+" "+x.name+" "+x.house));
 const price=x=>{const d=(window.__deals||[]).find(y=>y.inspired_by===x.inspired_by&&y.house===x.house);return d?`today ${gbp(d.price)}`:`designer about ${gbp(x.designer_price)}`};
-res.innerHTML=hits.length?hits.map(x=>`<div class="hit"><span><b>${esc(x.name)}</b> by ${esc(x.house)} · like ${esc(x.inspired_by)}</span><span>${price(x)}</span></div>`).join(""):`<div class="hit">We don’t track a dupe for “${esc(q.value.trim())}” yet. <a href="https://t.me/ukdupedeals">Ask us on Telegram</a> and we’ll look for one.</div>`};
-q.addEventListener("input",find);
+let out=tracked.map(x=>`<div class="hit top"><span><b>${esc(x.house)} ${esc(x.name)}</b> · like ${esc(x.inspired_by)}</span><span>${price(x)}</span></div>`).join("");
+if(!cat){res.innerHTML=out+`<div class="hit">Searching every shop…</div>`;loadCat().then(()=>{if(q.value.trim()===raw)find()});return}
+const hits=cat.filter(x=>has(x[0]+" "+x[4]+" "+x[2]));
+out+=hits.slice(0,40).map(x=>`<a class="hit" href="${esc(x[3])}" target="_blank" rel="sponsored noopener"><span><b>${esc(x[0])}</b>${x[4]?` · like ${esc(x[4])}`:""}<small>${esc(shopName({shop:x[2]}))} · #ad</small></span><span>${gbp(x[1])}</span></a>`).join("");
+const n=hits.length;
+res.innerHTML=(n||tracked.length)?`<p class="count">${n} product${n===1?"":"s"} found in our UK shops${n>40?", cheapest 40 shown":""}</p>`+out
+:`<div class="hit">Nothing in our UK shops matches “${esc(raw)}” yet. <a href="https://t.me/ukdupedeals">Ask us on Telegram</a> and we’ll look for a dupe.</div>`};
+q.addEventListener("input",find);q.addEventListener("focus",loadCat,{once:true});
 document.getElementById("chips").innerHTML=["Aventus","Baccarat Rouge","Sauvage","Erba Pura","Angels' Share"].map(c=>`<button type="button">${c}</button>`).join("");
 document.getElementById("chips").addEventListener("click",e=>{if(e.target.tagName==="BUTTON"){q.value=e.target.textContent;find()}});
 document.getElementById("sf").addEventListener("submit",e=>{e.preventDefault();q.value=document.getElementById("sq").value;find();document.getElementById("finder").scrollIntoView()});

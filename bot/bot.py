@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DUPES = ROOT / "data" / "dupes.json"
 HISTORY = ROOT / "data" / "price_history.json"
 SITE_DEALS = ROOT / "docs" / "deals.json"
+SITE_CATALOG = ROOT / "docs" / "catalog.json"
 TOP_N = 6
 
 
@@ -160,6 +161,33 @@ def find_deals(rows, dupes, history):
     return sorted(best.values(), key=lambda x: x["popularity"])[:TOP_N]
 
 
+INSPIRED = __import__("re").compile(r"(?:inspired by|similar to|alternative to|reminiscent of|dupe of|impression of)\s+([^.;:!?\n<]{3,60})", __import__("re").I)
+
+
+def build_catalog(rows):
+    """Every in-stock product priced in pounds, for the site's search box: [name, price, shop, link, inspired-by]."""
+    best = {}
+    for row in rows:
+        name = first(row, "product_name")
+        if not name or first(row, "in_stock") in ("0", "no", "false"):
+            continue
+        cur = first(row, "currency").upper()
+        if cur and cur != "GBP":
+            continue
+        price = num(first(row, "search_price", "store_price", "display_price"))
+        link = first(row, "aw_deep_link", "merchant_deep_link")
+        if price <= 0 or not link:
+            continue
+        text = " ".join(first(row, k) for k in ("description", "product_short_description", "specifications", "keywords"))
+        m = INSPIRED.search(html.unescape(text))
+        insp = m.group(1).strip(" ,-") if m else ""
+        shop = first(row, "merchant_name")
+        key = (name.lower(), shop)
+        if key not in best or price < best[key][1]:
+            best[key] = [name, round(price, 2), shop, link, insp]
+    return sorted(best.values(), key=lambda x: x[1])
+
+
 def post_deals(deals):
     chat = env("TELEGRAM_CHAT_ID")
     today = date.today().strftime("%A %-d %B")
@@ -207,6 +235,9 @@ def main():
         return
     SITE_DEALS.write_text(json.dumps({"updated": str(date.today()), "sample": False, "deals": deals}, indent=1))
     (ROOT / "docs" / "dupes.json").write_text(json.dumps(dupes, indent=1))
+    catalog = build_catalog(rows)
+    SITE_CATALOG.write_text(json.dumps({"updated": str(date.today()), "items": catalog}, separators=(",", ":"), ensure_ascii=False))
+    print(f"Search catalogue: {len(catalog)} products")
     fresh = deals if mode == "post" else [d for d in deals if d["new"] or d["dropped"]]
     print(f"New or cheaper than last time: {len(fresh)}")
     if fresh and os.environ.get("POST_TO_TELEGRAM", "1") == "1":
