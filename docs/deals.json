@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "sample": false,
  "deals": [
   {
-   "id": "43494950528",
+   "id": "47005665741",
    "popularity": 1,
-   "name": "Khamrah EDP - EDP 100ml by Lattafa Unisex",
+   "name": "Lattafa Khamrah 100ml Eau De Parfum Spray",
    "house": "Lattafa",
    "inspired_by": "Kilian Angels' Share",
    "designer_price": 245,
-   "price": 29.99,
-   "was": 29.99,
+   "price": 26.5,
+   "was": 26.5,
    "off_pct": 0,
-   "vs_designer_pct": 88,
-   "shop": "Opulensi Perfumes Lattafa Sapil Anfar",
-   "link": "https://www.awin1.com/pclick.php?p=43494950528&a=3190581&m=123248",
-   "image": "https://cdn.shopify.com/s/files/1/0725/8003/8975/files/Lattafa_Khamarah_Bottle.jpg?v=1764987447",
-   "new": false,
+   "vs_designer_pct": 89,
+   "shop": "Scentsational",
+   "link": "https://www.awin1.com/pclick.php?p=47005665741&a=3190581&m=22373",
+   "image": "https://www.scentsational.com/images/products/1761664577-71740600.png",
+   "new": true,
    "dropped": false
   },
   {
