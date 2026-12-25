@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "sample": false,
  "deals": [
   {
@@ -16,7 +16,7 @@
    "shop": "Scentsational",
    "link": "https://www.awin1.com/pclick.php?p=47005665741&a=3190581&m=22373",
    "image": "https://www.scentsational.com/images/products/1761664577-71740600.png",
-   "new": true,
+   "new": false,
    "dropped": false
   },
   {
